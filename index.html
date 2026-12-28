@@ -14,7 +14,7 @@
     <meta property="og:title" content="Hanzen Loss Adjusters | Established 1999 — 6 Regional Branches">
     <meta property="og:description" content="100% in-house independent insurance loss adjusters and motor assessors across Western Cape, Northern Cape, Southern Namibia, Free State, Garden Route & Eastern Cape. R3,000,000 PI cover per branch & Level 4 BEE.">
     <meta property="og:url" content="https://reederdevelopments.github.io/hanzen/">
-    <meta property="og:image" content="https://reederdevelopments.github.io/hanzen/assets/maps/national-overview-map.jpg">
+    <meta property="og:image" content="https://reederdevelopments.github.io/hanzen/assets/images/motor-inspector.jpg">
     <meta name="geo.region" content="ZA-WC">
     <meta name="geo.placename" content="Worcester, Cape Town, Upington, Bloemfontein, George, Port Elizabeth">
 
@@ -137,7 +137,7 @@
         </div>
         <div class="top-bar-right">
             <span class="top-bar-badge"><span class="pulse-dot"></span> R3,000,000 PI Cover Per Branch • Level 4 BEE</span>
-            <a href="service-area.html"><i class="fa-solid fa-map-location-dot"></i> Full Map &amp; Pin-Drop Page</a>
+            <a href="service-area.html"><i class="fa-solid fa-map-location-dot"></i> Dedicated Service Area Page</a>
         </div>
     </div>
 
@@ -156,7 +156,7 @@
         <nav id="main-nav">
             <ul>
                 <li><a href="index.html" class="active-link">Home</a></li>
-                <li><a href="service-area.html">Service Areas &amp; Pin Map</a></li>
+                <li><a href="service-area.html">Service Areas &amp; Live Map</a></li>
                 <li><a href="services.html">Services &amp; Reporting</a></li>
                 <li><a href="about.html">About HLA</a></li>
                 <li><a href="clients.html">Clients (39+)</a></li>
@@ -164,18 +164,17 @@
                     <button type="button" class="dropbtn">Compliance &amp; Pages <i class="fa-solid fa-chevron-down" style="font-size: 0.6rem;"></i></button>
                     <div class="dropdown-content">
                         <a href="compliance.html"><span>PI Cover, BEE &amp; SLA Page</span> <i class="fa-solid fa-shield-halved"></i></a>
-                        <a href="service-area.html#pin-locator"><span>Interactive Pin-Drop Map</span> <i class="fa-solid fa-location-pin"></i></a>
-                        <a href="index.html#geo-faq"><span>Insurer &amp; GEO FAQ Matrix</span> <i class="fa-solid fa-circle-question"></i></a>
+                        <a href="service-area.html"><span>Dedicated Service Area Page</span> <i class="fa-solid fa-location-pin"></i></a>
+                        <a href="#geo-faq"><span>Regional Adjuster Matrix &amp; FAQ</span> <i class="fa-solid fa-circle-question"></i></a>
                         <a href="404.html"><span>404 Recovery Portal</span> <i class="fa-solid fa-compass"></i></a>
                     </div>
                 </li>
-                <li><a href="#contact" class="nav-cta">Submit Claim</a></li>
+                <li><a href="#service-area" class="nav-cta">Find Adjuster</a></li>
             </ul>
         </nav>
 
         <!-- Dual Top-Right Controls: Layout Switcher (6) + Theme Studio (10) -->
         <div class="header-actions">
-            <!-- Button 1: 6 Layout Switcher -->
             <div class="switcher-wrapper">
                 <button type="button" id="layout-trigger-btn" class="studio-trigger-btn layout-btn" aria-label="Switch Website Layout">
                     <i class="fa-solid fa-layer-group"></i>
@@ -199,7 +198,6 @@
                 </div>
             </div>
 
-            <!-- Button 2: 10 Theme Switcher -->
             <div class="switcher-wrapper">
                 <button type="button" id="theme-trigger-btn" class="studio-trigger-btn" aria-label="Open Hanzen Staff Theme Studio">
                     <span class="swatch-dot"></span>
@@ -245,8 +243,8 @@
             <h2>Excellence, <span class="gold-italic">Consistency</span> &amp; Reliability.</h2>
             <p>An owner-managed loss adjusting practice with 6 dedicated regional branches across the Western Cape, Northern Cape, Southern Namibia, Free State, Garden Route, and Eastern Cape—delivering rapid, impartial assessments with zero sub-contracting.</p>
             <div class="hero-actions">
-                <a href="#service-area" class="btn"><i class="fa-solid fa-magnifying-glass-location"></i> Predictive Town &amp; Pin Lookup</a>
-                <a href="service-area.html#pin-locator" class="btn btn-outline"><i class="fa-solid fa-location-pin"></i> Drop a Pin on GPS Map</a>
+                <a href="#service-area" class="btn"><i class="fa-solid fa-magnifying-glass-location"></i> Search Town or Drop a Pin</a>
+                <a href="services.html" class="btn btn-outline"><i class="fa-solid fa-clipboard-check"></i> Explore Assessment Services</a>
             </div>
         </div>
 
@@ -285,49 +283,76 @@
     </section>
 
     <!-- =====================================================================
-         INTERACTIVE PREDICTIVE SERVICE AREA + DROP-A-PIN GPS MAP (#service-area)
+         UNIFIED TABBED SERVICE AREA & LIVE INTERACTIVE OPENSTREETMAP LOCATOR
          ===================================================================== -->
     <section id="service-area" class="reveal bg-cream">
         <div class="section-header">
             <span class="section-tag">National &amp; Regional Coverage</span>
-            <h2 class="section-title">Predictive Service Area &amp; Drop-a-Pin Locator</h2>
+            <h2 class="section-title">Interactive Service Area &amp; Adjuster Lookup</h2>
         </div>
-        <p class="section-subtitle">Type any town or suburb for instant predictive text matching, or click anywhere on the interactive GPS map below to drop a pin and calculate the nearest Hanzen Loss Adjusters office.</p>
+        <p class="section-subtitle">Choose how to locate your responsible adjuster: type a town name for predictive autocomplete, or switch to the Pin-Drop tab and click anywhere on our live OpenStreetMap to find the nearest Hanzen office.</p>
 
         <div class="locator-shell">
-            <!-- Predictive Search Bar -->
+            <!-- Unified Command Box with Mode Tabs (Enter Town Name vs Drop a Pin) -->
             <div class="search-command-box">
-                <div class="search-input-wrapper">
-                    <i class="fa-solid fa-location-dot search-icon"></i>
-                    <input
-                        type="text"
-                        id="location-search-input"
-                        class="location-search-input"
-                        placeholder="Type a town or suburb (e.g. Worcester, Upington, Bellville, Bloemfontein, George, Port Elizabeth, Springbok...)"
-                        autocomplete="off"
-                        aria-label="Search town or suburb for responsible loss adjuster"
-                    >
-                    <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Clear location search">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-
-                    <!-- Predictive Autocomplete Dropdown -->
-                    <div id="predictive-dropdown" class="predictive-dropdown" role="listbox"></div>
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+                    <div class="locator-mode-tabs" role="tablist">
+                        <button type="button" class="locator-mode-tab active" data-locator-mode="search-mode" role="tab">
+                            <i class="fa-solid fa-keyboard"></i> 1. Enter Town or Suburb Name
+                        </button>
+                        <button type="button" class="locator-mode-tab" data-locator-mode="pin-mode" role="tab">
+                            <i class="fa-solid fa-location-pin"></i> 2. Drop a Pin on Live Map
+                        </button>
+                    </div>
+                    <span style="font-size: 0.76rem; color: var(--gold-light);"><i class="fa-solid fa-map"></i> Powered by Free OpenStreetMap &amp; Geodesic Routing</span>
                 </div>
 
-                <!-- Instant Sample Location Chips -->
-                <div class="quick-town-bar">
-                    <span class="quick-town-label"><i class="fa-solid fa-bolt"></i> Instant Lookup:</span>
-                    <button type="button" class="quick-town-chip" data-town="Worcester">Worcester</button>
-                    <button type="button" class="quick-town-chip" data-town="Vredenburg">Vredenburg</button>
-                    <button type="button" class="quick-town-chip" data-town="Upington">Upington</button>
-                    <button type="button" class="quick-town-chip" data-town="Springbok">Springbok</button>
-                    <button type="button" class="quick-town-chip" data-town="Cape Town City Centre">Cape Town CBD</button>
-                    <button type="button" class="quick-town-chip" data-town="Bellville">Bellville</button>
-                    <button type="button" class="quick-town-chip" data-town="Bloemfontein">Bloemfontein</button>
-                    <button type="button" class="quick-town-chip" data-town="George">George</button>
-                    <button type="button" class="quick-town-chip" data-town="Mossel Bay">Mossel Bay</button>
-                    <button type="button" class="quick-town-chip" data-town="Port Elizabeth">Port Elizabeth</button>
+                <!-- Tab Panel 1: Predictive Town Search -->
+                <div class="locator-tab-panel active" data-panel-mode="search-mode">
+                    <div class="search-input-wrapper">
+                        <i class="fa-solid fa-location-dot search-icon"></i>
+                        <input
+                            type="text"
+                            id="location-search-input"
+                            class="location-search-input"
+                            placeholder="Type a town or suburb (e.g. Worcester, Upington, Bellville, Bloemfontein, George, Port Elizabeth, Springbok...)"
+                            autocomplete="off"
+                            aria-label="Search town or suburb for responsible loss adjuster"
+                        >
+                        <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Clear location search">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+
+                        <!-- Predictive Autocomplete Dropdown -->
+                        <div id="predictive-dropdown" class="predictive-dropdown" role="listbox"></div>
+                    </div>
+
+                    <div class="quick-town-bar">
+                        <span class="quick-town-label"><i class="fa-solid fa-bolt"></i> Instant Lookup:</span>
+                        <button type="button" class="quick-town-chip" data-town="Worcester">Worcester</button>
+                        <button type="button" class="quick-town-chip" data-town="Vredenburg">Vredenburg</button>
+                        <button type="button" class="quick-town-chip" data-town="Upington">Upington</button>
+                        <button type="button" class="quick-town-chip" data-town="Springbok">Springbok</button>
+                        <button type="button" class="quick-town-chip" data-town="Cape Town City Centre">Cape Town CBD</button>
+                        <button type="button" class="quick-town-chip" data-town="Bellville">Bellville</button>
+                        <button type="button" class="quick-town-chip" data-town="Bloemfontein">Bloemfontein</button>
+                        <button type="button" class="quick-town-chip" data-town="George">George</button>
+                        <button type="button" class="quick-town-chip" data-town="Mossel Bay">Mossel Bay</button>
+                        <button type="button" class="quick-town-chip" data-town="Port Elizabeth">Port Elizabeth</button>
+                    </div>
+                </div>
+
+                <!-- Tab Panel 2: Drop a Pin Mode -->
+                <div class="locator-tab-panel" data-panel-mode="pin-mode">
+                    <div class="pin-mode-instruction-bar">
+                        <p>
+                            <i class="fa-solid fa-hand-pointer"></i>
+                            <span><strong>Click anywhere on the interactive map below</strong> (or use your GPS location) to drop a red pin. We calculate the exact distance in km to all 6 Hanzen branches and display the closest responsible adjuster immediately.</span>
+                        </p>
+                        <button type="button" class="btn" id="btn-use-my-gps" style="padding: 10px 18px; font-size: 0.76rem;">
+                            <i class="fa-solid fa-location-crosshairs"></i> Use My GPS Location
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -350,8 +375,9 @@
                 </button>
             </div>
 
-            <!-- Dynamic Result Showcase: Responsible Adjuster (Left) + Regional Map & Roster (Right) -->
+            <!-- Unified Side-by-Side Showcase: Responsible Adjuster (Left) + Live OpenStreetMap & Interactive Routes (Right) -->
             <div class="area-result-grid">
+                <!-- Left Card: Responsible Person & Branch Details -->
                 <div class="responsible-card" id="responsible-card">
                     <div>
                         <div class="selected-location-banner" id="selected-location-banner">
@@ -359,7 +385,7 @@
                                 <small id="banner-status-label">Active Jurisdiction</small>
                                 <h4 class="serif" id="selected-location-heading">
                                     <i class="fa-solid fa-location-crosshairs" style="color: var(--gold);"></i>
-                                    <span id="selected-town-display">Worcester &amp; Boland Region</span>
+                                    <span id="selected-town-display">Worcester (Boland &amp; West Coast)</span>
                                 </h4>
                             </div>
                             <span class="verified-coverage-pill"><i class="fa-solid fa-circle-check"></i> Direct HLA Coverage</span>
@@ -369,7 +395,7 @@
                             <div>
                                 <span class="adjuster-role-tag" id="adjuster-branch-tag">WORCESTER BRANCH • BOLAND &amp; WEST COAST</span>
                                 <h3 class="serif" id="adjuster-name">Andre Hanzen</h3>
-                                <div class="adjuster-branch-subtitle" id="adjuster-role-subtitle">Chief Executive Officer &amp; Regional Adjuster (Co-ordinator: Erich Hanzen)</div>
+                                <div class="adjuster-branch-subtitle" id="adjuster-role-subtitle">Chief Executive Officer &amp; Worcester Branch Principal (Regional Adjuster: Erich Hanzen)</div>
                             </div>
                             <div class="adjuster-avatar-badge" id="adjuster-initials">AH</div>
                         </div>
@@ -414,81 +440,47 @@
                     </div>
 
                     <div class="adjuster-cta-row">
-                        <a href="#contact" id="instruct-branch-btn" class="btn">
-                            <i class="fa-solid fa-paper-plane"></i> Instruct Claim in This Area
+                        <a href="mailto:admin@hanzen.co.za" id="instruct-branch-btn" class="btn">
+                            <i class="fa-solid fa-envelope"></i> Email admin@hanzen.co.za
                         </a>
                         <a href="tel:0233427770" id="call-branch-btn" class="btn btn-outline" style="color: var(--text-main); border-color: var(--gold);">
-                            <i class="fa-solid fa-phone"></i> Call Branch Direct
+                            <i class="fa-solid fa-phone"></i> Call 023 342 7770
                         </a>
                     </div>
                 </div>
 
-                <!-- Right Card: Regional Route Map & Clickable Town Pills -->
+                <!-- Right Card: Live OpenStreetMap + Interactive Highway Corridors + Clickable Town Pills -->
                 <div class="area-map-card">
                     <div>
                         <div class="area-map-top">
-                            <h4 class="serif" id="map-card-title">Boland &amp; West Coast Route Map</h4>
+                            <h4 class="serif" id="map-card-title">Boland, Overberg &amp; West Coast Live Map</h4>
                             <div class="map-Toggle-btns">
-                                <button type="button" class="map-view-btn active" id="btn-regional-map">Regional Map</button>
-                                <button type="button" class="map-view-btn" id="btn-national-map">National Overview</button>
+                                <button type="button" class="map-view-btn active" id="btn-regional-map"><i class="fa-solid fa-magnifying-glass-location"></i> Focus Region</button>
+                                <button type="button" class="map-view-btn" id="btn-national-map"><i class="fa-solid fa-earth-africa"></i> All 6 Branches</button>
                             </div>
                         </div>
 
-                        <div class="map-visual-frame" id="map-lightbox-trigger" title="Click to enlarge high-resolution map">
-                            <img src="assets/maps/boland-west-coast.jpg" alt="Hanzen Regional Service Area Map" id="active-area-map-img">
-                            <span class="map-zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Click Map to Enlarge</span>
+                        <div class="live-map-wrapper" style="margin-top: 0.75rem;">
+                            <div id="hanzen-live-map" class="interactive-leaflet-map" aria-label="Interactive OpenStreetMap of Hanzen Service Areas"></div>
+                            <div class="map-live-status-bar">
+                                <span class="pin-coords" id="pin-coords-text"><i class="fa-solid fa-location-dot"></i> Click any point on map to drop a pin</span>
+                                <span class="nearest-distance-pill" id="nearest-office-distance">Worcester HQ</span>
+                            </div>
                         </div>
+                    </div>
+
+                    <!-- Interactive Highway Corridors (Clean Native UI replacing old scanned map text) -->
+                    <div class="corridor-routes-box">
+                        <h5><i class="fa-solid fa-road" style="color: var(--gold);"></i> Primary Highway Corridors &amp; Routes</h5>
+                        <div class="corridor-cards-list" id="corridor-cards-list"></div>
                     </div>
 
                     <div class="town-roster-box">
                         <h5>
-                            <span><i class="fa-solid fa-map-pin" style="color: var(--gold); margin-right: 5px;"></i> Towns &amp; Suburbs Served by This Branch</span>
+                            <span><i class="fa-solid fa-map-pin" style="color: var(--gold); margin-right: 5px;"></i> Click Any Town to Fly on Map</span>
                             <span id="town-count-badge">91 Towns &amp; Suburbs</span>
                         </h5>
                         <div class="town-pills-scroll" id="branch-town-pills"></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Interactive Drop-a-Pin Nearest Office GPS Finder -->
-            <div id="pin-locator" class="pin-drop-locator-card">
-                <div class="pin-drop-header">
-                    <div>
-                        <span class="section-tag" style="margin-bottom: 2px;">Interactive Geodesic Distance Calculator</span>
-                        <h3 class="serif"><i class="fa-solid fa-map-pin" style="color: var(--gold); margin-right: 8px;"></i>Drop a Pin to Find the Nearest Hanzen Office</h3>
-                        <p>Click anywhere on the map (or drag the red pin) to calculate the exact straight-line distance to all 6 Hanzen regional offices and identify the responsible adjuster.</p>
-                    </div>
-                    <div class="pin-drop-actions">
-                        <button type="button" class="pin-action-btn" id="btn-use-my-gps"><i class="fa-solid fa-location-crosshairs"></i> Use My GPS Location</button>
-                        <button type="button" class="pin-action-btn" id="btn-reset-pin-map"><i class="fa-solid fa-earth-africa"></i> Reset National View</button>
-                    </div>
-                </div>
-
-                <div class="pin-map-split">
-                    <div id="hanzen-pin-map" class="interactive-leaflet-map" aria-label="Interactive South Africa Map to Drop a Pin"></div>
-
-                    <div class="nearest-office-panel">
-                        <div>
-                            <span class="pin-coords-pill" id="pin-coords-text"><i class="fa-solid fa-crosshairs"></i> Sample Pin: -32.3567°S, 22.5830°E</span>
-                            <small style="display: block; text-transform: uppercase; letter-spacing: 1.2px; color: var(--gold-light); font-size: 0.7rem;">Closest Dispatch Office</small>
-                            <h4 class="serif" id="nearest-office-name" style="font-size: 1.3rem; color: #ffffff; margin: 4px 0;">Garden Route Hub (George / Mossel Bay)</h4>
-                            <p id="nearest-office-person" style="font-size: 0.85rem; color: rgba(252,250,245,0.8);">Responsible: Louis van der Westhuizen &amp; Neil Randall</p>
-
-                            <div class="distance-badge-large">
-                                <span><i class="fa-solid fa-route"></i> Distance to Nearest Office:</span>
-                                <span class="km-num" id="nearest-office-distance">191 km</span>
-                            </div>
-
-                            <div style="display: flex; gap: 12px; font-size: 0.82rem; margin-bottom: 0.75rem;">
-                                <span><i class="fa-solid fa-phone" style="color: var(--gold);"></i> <a href="tel:0446965945" id="nearest-office-phone" style="color: #ffffff; font-weight: 700;">044 696 5945</a></span>
-                                <span><i class="fa-solid fa-envelope" style="color: var(--gold);"></i> <a href="mailto:louis@hanzen.co.za" id="nearest-office-email" style="color: var(--gold-light);">louis@hanzen.co.za</a></span>
-                            </div>
-
-                            <small style="display: block; text-transform: uppercase; letter-spacing: 1px; color: rgba(252,250,245,0.6); font-size: 0.68rem;">All 6 Offices Ranked by Distance (Click to Inspect):</small>
-                            <ul class="office-ranking-list" id="office-ranking-list"></ul>
-                        </div>
-
-                        <a href="#contact" class="btn" style="width: 100%; padding: 11px 16px; font-size: 0.78rem;"><i class="fa-solid fa-paper-plane"></i> Dispatch to Nearest Office</a>
                     </div>
                 </div>
             </div>
@@ -522,7 +514,7 @@
                             <div class="icon-list-title"><i class="fa-solid fa-car-side"></i> Vehicles (Up to 3.5 &amp; 10 Ton)</div>
                             <div class="icon-list-desc">Comprehensive on-site and digital assessments across all insured perils for passenger vehicles, light delivery vehicles (LDVs), SUVs, and up to 10-ton regional carriers.</div>
                         </div>
-                        <a href="#contact" class="service-card-link">Instruct Assessment <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="#service-area" class="service-card-link">Find Regional Adjuster <i class="fa-solid fa-arrow-right"></i></a>
                     </li>
 
                     <li data-category="motor">
@@ -530,7 +522,7 @@
                             <div class="icon-list-title"><i class="fa-solid fa-truck-moving"></i> Heavy Commercial Vehicles</div>
                             <div class="icon-list-desc">Specialized technical loss adjusting for heavy commercial trucks, articulated trailers, buses, and yellow plant machinery across all insured perils.</div>
                         </div>
-                        <a href="#contact" class="service-card-link">Instruct Assessment <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="#service-area" class="service-card-link">Find Regional Adjuster <i class="fa-solid fa-arrow-right"></i></a>
                     </li>
 
                     <li data-category="property">
@@ -538,7 +530,7 @@
                             <div class="icon-list-title"><i class="fa-solid fa-house-chimney-crack"></i> House Owners (Buildings)</div>
                             <div class="icon-list-desc">Structural building claims for all insured perils including storm, wind, fire, water, impact, faulty workmanship, and pre-insurance risk assessments.</div>
                         </div>
-                        <a href="#contact" class="service-card-link">Instruct Assessment <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="#service-area" class="service-card-link">Find Regional Adjuster <i class="fa-solid fa-arrow-right"></i></a>
                     </li>
 
                     <li data-category="property">
@@ -546,7 +538,7 @@
                             <div class="icon-list-title"><i class="fa-solid fa-couch"></i> Householders (Contents)</div>
                             <div class="icon-list-desc">Thorough domestic contents verification and quantum costing for burglary, forced entry, theft, fire, accidental damage, and all insured perils.</div>
                         </div>
-                        <a href="#contact" class="service-card-link">Instruct Assessment <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="#service-area" class="service-card-link">Find Regional Adjuster <i class="fa-solid fa-arrow-right"></i></a>
                     </li>
 
                     <li data-category="specialist">
@@ -554,7 +546,7 @@
                             <div class="icon-list-title"><i class="fa-solid fa-building-columns"></i> Commercial Property Claims</div>
                             <div class="icon-list-desc">Multi-peril commercial loss adjusting, stock-in-trade verifications, and pre-risk surveys (all perils except GIT, Business Interruption &amp; Liability).</div>
                         </div>
-                        <a href="#contact" class="service-card-link">Instruct Assessment <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="#service-area" class="service-card-link">Find Regional Adjuster <i class="fa-solid fa-arrow-right"></i></a>
                     </li>
 
                     <li data-category="specialist">
@@ -562,7 +554,7 @@
                             <div class="icon-list-title"><i class="fa-solid fa-anchor"></i> Small Marine Craft</div>
                             <div class="icon-list-desc">Dedicated hull, outboard motor, and leisure craft damage assessments across the Garden Route, Cape Peninsula, West Coast, and Eastern Cape.</div>
                         </div>
-                        <a href="#contact" class="service-card-link">Instruct Assessment <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="#service-area" class="service-card-link">Find Regional Adjuster <i class="fa-solid fa-arrow-right"></i></a>
                     </li>
 
                     <li data-category="specialist">
@@ -570,7 +562,7 @@
                             <div class="icon-list-title"><i class="fa-solid fa-magnifying-glass-chart"></i> Forensic Claim Investigations</div>
                             <div class="icon-list-desc">We provide in-depth merit and quantum investigation services across all our motor and non-motor assessment disciplines to verify policy response.</div>
                         </div>
-                        <a href="#contact" class="service-card-link">Instruct Investigation <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="#service-area" class="service-card-link">Find Regional Adjuster <i class="fa-solid fa-arrow-right"></i></a>
                     </li>
 
                     <li data-category="motor">
@@ -600,7 +592,7 @@
 
                 <div class="inspection-photo-card" title="Click to inspect full resolution image">
                     <div class="photo-hud-top">
-                        <span class="hud-sla-pill"><i class="fa-solid fa-truck-Monster"></i> All Perils</span>
+                        <span class="hud-sla-pill"><i class="fa-solid fa-truck"></i> All Perils</span>
                         <span class="hud-expand-icon"><i class="fa-solid fa-expand"></i></span>
                     </div>
                     <img src="assets/images/truck-accident.jpg" alt="Hanzen Heavy Commercial Vehicle Accident Assessment">
@@ -686,7 +678,7 @@
                         <span style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.4px; color: var(--gold-light);">Co-operative Regional Network</span>
                         <h3 class="serif">Our 6 Regional Branches</h3>
                     </div>
-                    <span class="precinct-hub-badge"><i class="fa-solid fa-network-wired"></i> Click to Inspect</span>
+                    <span class="precinct-hub-badge"><i class="fa-solid fa-network-wired"></i> Click to Inspect on Map</span>
                 </div>
 
                 <div class="precinct-nodes">
@@ -805,7 +797,6 @@
             </div>
         </div>
 
-        <!-- Upgraded Interactive Accreditation & Software Badge Cards -->
         <div id="affiliations" class="affiliations-bar">
             <h4>Interactive Accreditation &amp; Industry Body Verification</h4>
             <div class="affiliation-cards-grid">
@@ -837,7 +828,6 @@
             </div>
         </div>
 
-        <!-- Structured GEO / AI-Search Summary Matrix & FAQ -->
         <div id="geo-faq" class="geo-faq-container">
             <h3 class="serif" style="text-align: center; font-size: 1.75rem; margin-bottom: 1rem;">Regional Jurisdiction &amp; Responsible Adjuster Matrix</h3>
 
@@ -930,116 +920,6 @@
                 </div>
             </div>
         </div>
-
-        <div class="wave-divider"><svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path class="wave-fill-white shape-fill" d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path></svg></div>
-    </section>
-
-    <!-- =====================================================================
-         DIRECT BRANCH DISPATCH & CLAIM INSTRUCTION (#contact)
-         ===================================================================== -->
-    <section id="contact" class="reveal bg-white">
-        <div class="section-header">
-            <span class="section-tag">Direct Regional Dispatch</span>
-            <h2 class="section-title">Instruct a Claim or Contact a Branch</h2>
-        </div>
-
-        <div class="contact-wrapper">
-            <div class="contact-info">
-                <h3 class="serif">Regional Branch Directory</h3>
-                <p style="color: var(--text-muted); font-size: 0.94rem;">Select your target branch or submit an instruction directly. If a claim falls outside a branch's area, our inter-branch agreement ensures it is routed to the closest adjuster automatically.</p>
-
-                <div class="contact-detail-cards">
-                    <div class="contact-detail-item">
-                        <i class="fa-solid fa-location-dot"></i>
-                        <div>
-                            <strong>Boland &amp; West Coast (Worcester HQ) — Andre Hanzen</strong>
-                            <a href="tel:0233427770">023 342 7770</a> • <a href="mailto:admin@hanzen.co.za">admin@hanzen.co.za</a>
-                        </div>
-                    </div>
-
-                    <div class="contact-detail-item">
-                        <i class="fa-solid fa-location-dot"></i>
-                        <div>
-                            <strong>Northern Cape &amp; S. Namibia (Upington) — Rina / Gerrit Hough</strong>
-                            <a href="tel:0543313981">054 331 3981</a> • <a href="mailto:rina@hanzen.co.za">rina@hanzen.co.za</a>
-                        </div>
-                    </div>
-
-                    <div class="contact-detail-item">
-                        <i class="fa-solid fa-location-dot"></i>
-                        <div>
-                            <strong>Cape Peninsula (Cape Town) — Abrie Goosen</strong>
-                            <a href="tel:0219819132">021 981 9132</a> • <a href="mailto:abrieg@telkomsa.net">abrieg@telkomsa.net</a>
-                        </div>
-                    </div>
-
-                    <div class="contact-detail-item">
-                        <i class="fa-solid fa-location-dot"></i>
-                        <div>
-                            <strong>Free State (Bloemfontein) — Tony Drury</strong>
-                            <a href="tel:0794693614">079 469 3614</a> • <a href="mailto:tonyla@vodamail.co.za">tonyla@vodamail.co.za</a>
-                        </div>
-                    </div>
-
-                    <div class="contact-detail-item">
-                        <i class="fa-solid fa-location-dot"></i>
-                        <div>
-                            <strong>Garden Route &amp; Eastern Cape — Louis v.d. Westhuizen &amp; Neil Randall</strong>
-                            <a href="tel:0446965945">044 696 5945</a> • <a href="mailto:louis@hanzen.co.za">louis@hanzen.co.za</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <form class="contact-form" id="claim-dispatch-form">
-                <div class="inquiry-type-selector">
-                    <button type="button" class="inquiry-pill active" data-mode="claim"><i class="fa-solid fa-file-circle-plus"></i> New Claim Instruction</button>
-                    <button type="button" class="inquiry-pill" data-mode="certificate"><i class="fa-solid fa-certificate"></i> Request PI / BEE Certificate</button>
-                </div>
-
-                <div class="form-row-2">
-                    <div class="form-group">
-                        <label for="insurer-name">Insurer / Underwriter / Broker</label>
-                        <input type="text" id="insurer-name" name="name" placeholder="e.g. Santam / Hollard / Bryte" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="handler-email">Claims Handler Email</label>
-                        <input type="email" id="handler-email" name="email" placeholder="handler@insurer.co.za" required>
-                    </div>
-                </div>
-
-                <div class="form-row-2">
-                    <div class="form-group">
-                        <label for="target-branch-select">Target Regional Branch</label>
-                        <select id="target-branch-select" name="branch">
-                            <option value="admin@hanzen.co.za">Boland &amp; West Coast — Andre Hanzen (admin@hanzen.co.za)</option>
-                            <option value="rina@hanzen.co.za">Northern Cape &amp; S. Namibia — Upington (rina@hanzen.co.za)</option>
-                            <option value="abrieg@telkomsa.net">Cape Peninsula — Abrie Goosen (abrieg@telkomsa.net)</option>
-                            <option value="tonyla@vodamail.co.za">Free State — Tony Drury (tonyla@vodamail.co.za)</option>
-                            <option value="louis@hanzen.co.za">Garden Route &amp; Eastern Cape — Louis v.d. Westhuizen &amp; Neil Randall (louis@hanzen.co.za)</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="claim-town-input">Town / Location of Loss</label>
-                        <input type="text" id="claim-town-input" name="town" placeholder="e.g. Worcester, George, Upington">
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="claim-subject-input">Assessment Type / Claim Reference</label>
-                    <input type="text" id="claim-subject-input" name="subject" placeholder="e.g. Motor Assessment (&lt;3.5t) / Policy #CLM-9042" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="claim-details-input">Instruction Details &amp; Insured Contact Number</label>
-                    <textarea id="claim-details-input" name="message" placeholder="Provide insured contact details, vehicle/property location, peril type, and any special SLA reporting instructions..."></textarea>
-                </div>
-
-                <div id="form-status" class="form-status"></div>
-
-                <button type="submit" class="btn" style="width: 100%;"><i class="fa-solid fa-paper-plane"></i> Dispatch Instruction to Branch</button>
-            </form>
-        </div>
     </section>
 
     <!-- =====================================================================
@@ -1072,11 +952,11 @@
         </div>
     </footer>
 
-    <!-- High-Res Map & Photo Lightbox Modal -->
+    <!-- Photo Lightbox Modal -->
     <div id="lightbox-modal" class="lightbox-modal" role="dialog" aria-label="Enlarged Image View">
         <div class="lightbox-content">
             <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close enlarged view"><i class="fa-solid fa-xmark"></i></button>
-            <img src="assets/maps/national-overview-map.jpg" alt="Enlarged Hanzen Visual" id="lightbox-img">
+            <img src="assets/images/motor-inspector.jpg" alt="Enlarged Hanzen Visual" id="lightbox-img">
         </div>
     </div>
 

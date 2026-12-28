@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Service Area &amp; Drop-a-Pin Locator | Hanzen Loss Adjusters</title>
-    <meta name="description" content="Search 300+ towns or drop a pin on the interactive South Africa map to find the closest Hanzen Loss Adjusters branch and responsible adjuster across Western Cape, Northern Cape, Southern Namibia, Free State, Garden Route & Eastern Cape.">
+    <title>Service Area &amp; Drop-a-Pin Live Map | Hanzen Loss Adjusters</title>
+    <meta name="description" content="Search 300+ towns or switch to the Drop-a-Pin tab on our free OpenStreetMap to find the closest Hanzen Loss Adjusters branch and responsible adjuster across South Africa & Southern Namibia.">
     <link rel="canonical" href="https://reederdevelopments.github.io/hanzen/service-area.html">
     <link rel="icon" type="image/jpeg" href="assets/logos/hanzen-logo.jpg">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
@@ -19,7 +19,7 @@
             <span><i class="fa-solid fa-building-shield"></i> 6 Owner-Managed Branches • Zero Sub-Contracting</span>
         </div>
         <div class="top-bar-right">
-            <span class="top-bar-badge"><span class="pulse-dot"></span> Interactive Predictive Lookup + GPS Pin Drop</span>
+            <span class="top-bar-badge"><span class="pulse-dot"></span> Interactive Predictive Lookup + Free OpenStreetMap Pin Drop</span>
             <a href="index.html"><i class="fa-solid fa-house"></i> Back to Home</a>
         </div>
     </div>
@@ -33,12 +33,12 @@
         <nav id="main-nav">
             <ul>
                 <li><a href="index.html">Home</a></li>
-                <li><a href="service-area.html" class="active-link">Service Areas &amp; Pin Map</a></li>
+                <li><a href="service-area.html" class="active-link">Service Areas &amp; Live Map</a></li>
                 <li><a href="services.html">Services &amp; Reporting</a></li>
                 <li><a href="about.html">About HLA</a></li>
                 <li><a href="clients.html">Clients (39+)</a></li>
                 <li><a href="compliance.html">Compliance &amp; BEE</a></li>
-                <li><a href="index.html#contact" class="nav-cta">Submit Claim</a></li>
+                <li><a href="#service-area" class="nav-cta">Find Adjuster</a></li>
             </ul>
         </nav>
 
@@ -87,34 +87,62 @@
     <section class="page-hero">
         <canvas id="hero-canvas" class="hero-canvas"></canvas>
         <div class="page-hero-content">
-            <div class="hero-eyebrow"><i class="fa-solid fa-map-location-dot"></i><span>Dedicated Service Area &amp; Geodesic Locator Page</span></div>
+            <div class="hero-eyebrow"><i class="fa-solid fa-map-location-dot"></i><span>Dedicated Service Area &amp; Free OpenStreetMap Locator</span></div>
             <h2 class="serif">National Service Areas &amp; <span class="gold-italic" style="color: var(--gold); font-style: italic;">Pin-Drop</span> Map</h2>
-            <p>Search 300+ towns with predictive text or drop a pin anywhere on the map to identify the closest Hanzen branch, responsible adjuster, and route schedule.</p>
-            <div class="breadcrumb-nav"><a href="index.html">Home</a> <i class="fa-solid fa-chevron-right" style="font-size: 0.6rem;"></i> <span>Service Areas &amp; Pin Map</span></div>
+            <p>Use the tabs below to either type a town name with predictive autocomplete or drop a pin anywhere on the interactive map to locate the nearest Hanzen office.</p>
+            <div class="breadcrumb-nav"><a href="index.html">Home</a> <i class="fa-solid fa-chevron-right" style="font-size: 0.6rem;"></i> <span>Service Areas &amp; Live Map</span></div>
         </div>
     </section>
 
     <section id="service-area" class="reveal bg-cream">
         <div class="locator-shell">
             <div class="search-command-box">
-                <div class="search-input-wrapper">
-                    <i class="fa-solid fa-location-dot search-icon"></i>
-                    <input type="text" id="location-search-input" class="location-search-input" placeholder="Type any town or suburb (e.g. Worcester, Upington, Bellville, Bloemfontein, George, Port Elizabeth...)" autocomplete="off">
-                    <button type="button" id="search-clear-btn" class="search-clear-btn"><i class="fa-solid fa-xmark"></i></button>
-                    <div id="predictive-dropdown" class="predictive-dropdown" role="listbox"></div>
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+                    <div class="locator-mode-tabs" role="tablist">
+                        <button type="button" class="locator-mode-tab active" data-locator-mode="search-mode" role="tab">
+                            <i class="fa-solid fa-keyboard"></i> 1. Enter Town or Suburb Name
+                        </button>
+                        <button type="button" class="locator-mode-tab" data-locator-mode="pin-mode" role="tab">
+                            <i class="fa-solid fa-location-pin"></i> 2. Drop a Pin on Live Map
+                        </button>
+                    </div>
+                    <span style="font-size: 0.76rem; color: var(--gold-light);"><i class="fa-solid fa-map"></i> Powered by Free OpenStreetMap &amp; Geodesic Routing</span>
                 </div>
 
-                <div class="quick-town-bar">
-                    <span class="quick-town-label"><i class="fa-solid fa-bolt"></i> Quick Towns:</span>
-                    <button type="button" class="quick-town-chip" data-town="Worcester">Worcester</button>
-                    <button type="button" class="quick-town-chip" data-town="Vredenburg">Vredenburg</button>
-                    <button type="button" class="quick-town-chip" data-town="Upington">Upington</button>
-                    <button type="button" class="quick-town-chip" data-town="Springbok">Springbok</button>
-                    <button type="button" class="quick-town-chip" data-town="Bellville">Bellville</button>
-                    <button type="button" class="quick-town-chip" data-town="Bloemfontein">Bloemfontein</button>
-                    <button type="button" class="quick-town-chip" data-town="George">George</button>
-                    <button type="button" class="quick-town-chip" data-town="Mossel Bay">Mossel Bay</button>
-                    <button type="button" class="quick-town-chip" data-town="Port Elizabeth">Port Elizabeth</button>
+                <!-- Tab Panel 1: Enter Town Name -->
+                <div class="locator-tab-panel active" data-panel-mode="search-mode">
+                    <div class="search-input-wrapper">
+                        <i class="fa-solid fa-location-dot search-icon"></i>
+                        <input type="text" id="location-search-input" class="location-search-input" placeholder="Type any town or suburb (e.g. Worcester, Upington, Bellville, Bloemfontein, George, Port Elizabeth...)" autocomplete="off">
+                        <button type="button" id="search-clear-btn" class="search-clear-btn"><i class="fa-solid fa-xmark"></i></button>
+                        <div id="predictive-dropdown" class="predictive-dropdown" role="listbox"></div>
+                    </div>
+
+                    <div class="quick-town-bar">
+                        <span class="quick-town-label"><i class="fa-solid fa-bolt"></i> Quick Towns:</span>
+                        <button type="button" class="quick-town-chip" data-town="Worcester">Worcester</button>
+                        <button type="button" class="quick-town-chip" data-town="Vredenburg">Vredenburg</button>
+                        <button type="button" class="quick-town-chip" data-town="Upington">Upington</button>
+                        <button type="button" class="quick-town-chip" data-town="Springbok">Springbok</button>
+                        <button type="button" class="quick-town-chip" data-town="Bellville">Bellville</button>
+                        <button type="button" class="quick-town-chip" data-town="Bloemfontein">Bloemfontein</button>
+                        <button type="button" class="quick-town-chip" data-town="George">George</button>
+                        <button type="button" class="quick-town-chip" data-town="Mossel Bay">Mossel Bay</button>
+                        <button type="button" class="quick-town-chip" data-town="Port Elizabeth">Port Elizabeth</button>
+                    </div>
+                </div>
+
+                <!-- Tab Panel 2: Drop a Pin Mode -->
+                <div class="locator-tab-panel" data-panel-mode="pin-mode">
+                    <div class="pin-mode-instruction-bar">
+                        <p>
+                            <i class="fa-solid fa-hand-pointer"></i>
+                            <span><strong>Click anywhere on the interactive map below</strong> (or use your GPS location) to drop a red pin. We calculate the exact distance in km to all 6 Hanzen branches and display the closest responsible adjuster immediately.</span>
+                        </p>
+                        <button type="button" class="btn" id="btn-use-my-gps" style="padding: 10px 18px; font-size: 0.76rem;">
+                            <i class="fa-solid fa-location-crosshairs"></i> Use My GPS Location
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -157,7 +185,7 @@
                         <div class="route-schedule-note" id="adjuster-route-note"></div>
                     </div>
                     <div class="adjuster-cta-row">
-                        <a href="index.html#contact" id="instruct-branch-btn" class="btn"><i class="fa-solid fa-paper-plane"></i> Instruct Claim in This Area</a>
+                        <a href="mailto:admin@hanzen.co.za" id="instruct-branch-btn" class="btn"><i class="fa-solid fa-envelope"></i> Email Branch</a>
                         <a href="tel:0233427770" id="call-branch-btn" class="btn btn-outline" style="color: var(--text-main); border-color: var(--gold);"><i class="fa-solid fa-phone"></i> Call Branch</a>
                     </div>
                 </div>
@@ -165,57 +193,27 @@
                 <div class="area-map-card">
                     <div>
                         <div class="area-map-top">
-                            <h4 class="serif" id="map-card-title">Boland &amp; West Coast Route Map</h4>
+                            <h4 class="serif" id="map-card-title">Boland, Overberg &amp; West Coast Live Map</h4>
                             <div class="map-Toggle-btns">
-                                <button type="button" class="map-view-btn active" id="btn-regional-map">Regional Map</button>
-                                <button type="button" class="map-view-btn" id="btn-national-map">National Overview</button>
+                                <button type="button" class="map-view-btn active" id="btn-regional-map"><i class="fa-solid fa-magnifying-glass-location"></i> Focus Region</button>
+                                <button type="button" class="map-view-btn" id="btn-national-map"><i class="fa-solid fa-earth-africa"></i> All 6 Branches</button>
                             </div>
                         </div>
-                        <div class="map-visual-frame" id="map-lightbox-trigger">
-                            <img src="assets/maps/boland-west-coast.jpg" alt="Regional Map" id="active-area-map-img">
-                            <span class="map-zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Click Map to Enlarge</span>
+                        <div class="live-map-wrapper" style="margin-top: 0.75rem;">
+                            <div id="hanzen-live-map" class="interactive-leaflet-map"></div>
+                            <div class="map-live-status-bar">
+                                <span class="pin-coords" id="pin-coords-text"><i class="fa-solid fa-location-dot"></i> Click any point on map to drop a pin</span>
+                                <span class="nearest-distance-pill" id="nearest-office-distance">Worcester HQ</span>
+                            </div>
                         </div>
+                    </div>
+                    <div class="corridor-routes-box">
+                        <h5><i class="fa-solid fa-road" style="color: var(--gold);"></i> Primary Highway Corridors &amp; Routes</h5>
+                        <div class="corridor-cards-list" id="corridor-cards-list"></div>
                     </div>
                     <div class="town-roster-box">
-                        <h5><span><i class="fa-solid fa-map-pin" style="color: var(--gold); margin-right: 5px;"></i> Towns &amp; Suburbs Served</span><span id="town-count-badge">91 Locations</span></h5>
+                        <h5><span><i class="fa-solid fa-map-pin" style="color: var(--gold); margin-right: 5px;"></i> Click Any Town to Fly on Map</span><span id="town-count-badge">91 Locations</span></h5>
                         <div class="town-pills-scroll" id="branch-town-pills"></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Interactive Drop-a-Pin Map -->
-            <div id="pin-locator" class="pin-drop-locator-card">
-                <div class="pin-drop-header">
-                    <div>
-                        <span class="section-tag" style="margin-bottom: 2px;">Interactive Geodesic Distance Calculator</span>
-                        <h3 class="serif"><i class="fa-solid fa-map-pin" style="color: var(--gold); margin-right: 8px;"></i>Drop a Pin Anywhere to Find the Nearest Hanzen Office</h3>
-                        <p>Click any point on the interactive map (or drag the red marker) to calculate the exact distance to all 6 Hanzen regional offices.</p>
-                    </div>
-                    <div class="pin-drop-actions">
-                        <button type="button" class="pin-action-btn" id="btn-use-my-gps"><i class="fa-solid fa-location-crosshairs"></i> Use My GPS Location</button>
-                        <button type="button" class="pin-action-btn" id="btn-reset-pin-map"><i class="fa-solid fa-earth-africa"></i> Reset National View</button>
-                    </div>
-                </div>
-                <div class="pin-map-split">
-                    <div id="hanzen-pin-map" class="interactive-leaflet-map"></div>
-                    <div class="nearest-office-panel">
-                        <div>
-                            <span class="pin-coords-pill" id="pin-coords-text">Sample Pin: -32.3567°S, 22.5830°E</span>
-                            <small style="display: block; text-transform: uppercase; letter-spacing: 1.2px; color: var(--gold-light); font-size: 0.7rem;">Closest Dispatch Office</small>
-                            <h4 class="serif" id="nearest-office-name" style="font-size: 1.3rem; color: #ffffff; margin: 4px 0;">Garden Route Hub</h4>
-                            <p id="nearest-office-person" style="font-size: 0.85rem; color: rgba(252,250,245,0.8);">Responsible: Louis van der Westhuizen &amp; Neil Randall</p>
-                            <div class="distance-badge-large">
-                                <span><i class="fa-solid fa-route"></i> Distance to Nearest Office:</span>
-                                <span class="km-num" id="nearest-office-distance">191 km</span>
-                            </div>
-                            <div style="display: flex; gap: 12px; font-size: 0.82rem; margin-bottom: 0.75rem;">
-                                <span><i class="fa-solid fa-phone" style="color: var(--gold);"></i> <a href="tel:0446965945" id="nearest-office-phone" style="color: #ffffff; font-weight: 700;">044 696 5945</a></span>
-                                <span><i class="fa-solid fa-envelope" style="color: var(--gold);"></i> <a href="mailto:louis@hanzen.co.za" id="nearest-office-email" style="color: var(--gold-light);">louis@hanzen.co.za</a></span>
-                            </div>
-                            <small style="display: block; text-transform: uppercase; letter-spacing: 1px; color: rgba(252,250,245,0.6); font-size: 0.68rem;">All 6 Offices Ranked by Distance:</small>
-                            <ul class="office-ranking-list" id="office-ranking-list"></ul>
-                        </div>
-                        <a href="index.html#contact" class="btn" style="width: 100%; padding: 11px 16px; font-size: 0.78rem;"><i class="fa-solid fa-paper-plane"></i> Dispatch to Nearest Office</a>
                     </div>
                 </div>
             </div>
@@ -246,13 +244,6 @@
             <p><a href="sitemap.xml" style="color: var(--gold-light);">XML Sitemap</a></p>
         </div>
     </footer>
-
-    <div id="lightbox-modal" class="lightbox-modal">
-        <div class="lightbox-content">
-            <button type="button" id="lightbox-close" class="lightbox-close"><i class="fa-solid fa-xmark"></i></button>
-            <img src="assets/maps/national-overview-map.jpg" alt="Enlarged Map" id="lightbox-img">
-        </div>
-    </div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
     <script src="script.js"></script>

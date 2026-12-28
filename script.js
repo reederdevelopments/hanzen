@@ -1,6 +1,6 @@
 // ============================================================================
-// HANZEN LOSS ADJUSTERS — 10-THEME + 6-LAYOUT STUDIO, PREDICTIVE AREA ENGINE
-// & INTERACTIVE DROP-A-PIN GPS NEAREST OFFICE LOCATOR
+// HANZEN LOSS ADJUSTERS — 10-THEME + 6-LAYOUT STUDIO, UNIFIED TABBED LOCATOR
+// & LIVE OPENSTREETMAP / LEAFLET INTERACTIVE REGIONAL & PIN-DROP MAP
 // ============================================================================
 
 const HANZEN_THEMES = [
@@ -21,11 +21,11 @@ const HANZEN_LAYOUTS = [
     { id: "split-executive", name: "Split Executive", desc: "Asymmetric Two-Column Hero & Left Headers", icon: "fa-table-columns", key: "Shift+2" },
     { id: "bento-command", name: "Bento Command", desc: "Modular Multi-Span Bento Cards & Compact Grid", icon: "fa-grip", key: "Shift+3" },
     { id: "swiss-magazine", name: "Swiss Magazine", desc: "Sharp 0px Architectural Borders & Offset Shadows", icon: "fa-border-all", key: "Shift+4" },
-    { id: "sidebar-dock", name: "Sidebar Dock", desc: "Fixed Left App Navigation Rail & Wide Workspace", icon: "fa-Window-restore", key: "Shift+5" },
+    { id: "sidebar-dock", name: "Sidebar Dock", desc: "Fixed Left App Navigation Rail & Wide Workspace", icon: "fa-window-restore", key: "Shift+5" },
     { id: "panoramic-gallery", name: "Panoramic Gallery", desc: "1440px Ultra-Wide Cinema Showcase & Tall Cards", icon: "fa-panorama", key: "Shift+6" }
 ];
 
-// 6 Regional Offices with GPS Coordinates for Drop-a-Pin Haversine Distance Calculation
+// 6 Regional Offices with GPS Coordinates for Live Map & Haversine Distance Calculation
 const HANZEN_OFFICES_GPS = [
     {
         officeId: "worcester",
@@ -37,7 +37,8 @@ const HANZEN_OFFICES_GPS = [
         responsible: "Andre Hanzen & Erich Hanzen",
         phone: "023 342 7770",
         email: "admin@hanzen.co.za",
-        radiusKm: 185
+        radiusKm: 185,
+        color: "#2b8cbe"
     },
     {
         officeId: "upington",
@@ -49,7 +50,8 @@ const HANZEN_OFFICES_GPS = [
         responsible: "Rina / Gerrit Hough",
         phone: "054 331 3981",
         email: "rina@hanzen.co.za",
-        radiusKm: 290
+        radiusKm: 290,
+        color: "#e68a2e"
     },
     {
         officeId: "capetown",
@@ -61,7 +63,8 @@ const HANZEN_OFFICES_GPS = [
         responsible: "Abrie Goosen & Andre Hanzen",
         phone: "021 981 9132",
         email: "abrieg@telkomsa.net",
-        radiusKm: 75
+        radiusKm: 75,
+        color: "#22c55e"
     },
     {
         officeId: "bloemfontein",
@@ -73,7 +76,8 @@ const HANZEN_OFFICES_GPS = [
         responsible: "Tony Drury",
         phone: "079 469 3614",
         email: "tonyla@vodamail.co.za",
-        radiusKm: 250
+        radiusKm: 250,
+        color: "#9333ea"
     },
     {
         officeId: "george-mosselbay",
@@ -85,7 +89,8 @@ const HANZEN_OFFICES_GPS = [
         responsible: "Louis van der Westhuizen & Neil Randall",
         phone: "044 696 5945",
         email: "louis@hanzen.co.za",
-        radiusKm: 170
+        radiusKm: 170,
+        color: "#c5a059"
     },
     {
         officeId: "port-elizabeth",
@@ -97,9 +102,88 @@ const HANZEN_OFFICES_GPS = [
         responsible: "Neil Randall & Louis van der Westhuizen",
         phone: "044 696 5945",
         email: "louis@hanzen.co.za",
-        radiusKm: 185
+        radiusKm: 185,
+        color: "#c5a059"
     }
 ];
+
+// Coordinates for Major Towns across all 5 branches so selecting a town flies smoothly on the live map
+const TOWN_GPS_LOOKUP = {
+    "worcester": [-33.6465, 19.4485],
+    "paarl": [-33.7342, 18.9621],
+    "wellington": [-33.6398, 19.0112],
+    "ceres": [-33.3689, 19.3110],
+    "robertson": [-33.8034, 19.8836],
+    "montagu": [-33.7866, 20.1214],
+    "swellendam": [-34.0226, 20.4417],
+    "hermanus": [-34.4187, 19.2345],
+    "caledon": [-34.2300, 19.4285],
+    "bredasdorp": [-34.5322, 20.0404],
+    "malmesbury": [-33.4608, 18.7271],
+    "vredenburg": [-32.9072, 17.9890],
+    "saldanha": [-33.0117, 17.9442],
+    "langebaan": [-33.0975, 18.0265],
+    "piketberg": [-32.9032, 18.7570],
+    "clanwilliam": [-32.1786, 18.8919],
+    "vredendal": [-31.6683, 18.5012],
+    "calvinia": [-31.4707, 19.7760],
+    "sutherland": [-32.3976, 20.6606],
+    "laingsburg": [-33.1950, 20.8586],
+    "fraserburg": [-31.9144, 21.5133],
+    "carnarvon": [-30.9681, 22.1330],
+    "upington": [-28.4478, 21.2561],
+    "springbok": [-29.6643, 17.8865],
+    "port nolloth": [-29.2540, 16.8689],
+    "alexander bay": [-28.5917, 16.4995],
+    "pofadder": [-29.1286, 19.3947],
+    "kakamas": [-28.7989, 20.6461],
+    "keimoes": [-28.7097, 20.9760],
+    "kathu": [-27.6956, 23.0497],
+    "kuruman": [-27.4524, 23.4325],
+    "postmasburg": [-28.3302, 23.0654],
+    "prieska": [-29.6683, 22.7439],
+    "kenhardt": [-29.3458, 21.1578],
+    "oranjemund (s. namibia)": [-28.5500, 16.4333],
+    "karasburg (s. namibia)": [-28.0167, 18.7500],
+    "cape town city centre": [-33.9249, 18.4241],
+    "bellville": [-33.9000, 18.6290],
+    "durbanville": [-33.8316, 18.6475],
+    "stellenbosch": [-33.9321, 18.8602],
+    "somerset west": [-34.0757, 18.8433],
+    "strand": [-34.1135, 18.8287],
+    "gordons bay": [-34.1628, 18.8669],
+    "table view": [-33.8266, 18.4900],
+    "melkbosstrand": [-33.7276, 18.4465],
+    "atlantis": [-33.5667, 18.4833],
+    "simon's town": [-34.1932, 18.4353],
+    "hout bay": [-34.0436, 18.3490],
+    "muizenberg": [-34.1045, 18.4712],
+    "bloemfontein": [-29.0852, 26.1596],
+    "welkom": [-27.9774, 26.7351],
+    "kroonstad": [-27.6504, 27.2349],
+    "bethlehem": [-28.2308, 28.3071],
+    "ladybrand": [-29.1945, 27.4573],
+    "ficksburg": [-28.8740, 27.8780],
+    "parys": [-26.9033, 27.4573],
+    "kimberley": [-28.7282, 24.7499],
+    "colesberg": [-30.7200, 25.0972],
+    "aliwal north": [-30.6937, 26.7114],
+    "gariepdam": [-30.6122, 25.5067],
+    "george": [-33.9630, 22.4617],
+    "mossel bay": [-34.1831, 22.1461],
+    "knysna": [-34.0363, 23.0471],
+    "plettenberg bay": [-34.0527, 23.3716],
+    "oudtshoorn": [-33.5906, 22.2014],
+    "beaufort west": [-32.3567, 22.5830],
+    "graaff-reinet": [-32.2521, 24.5308],
+    "cradock": [-32.1642, 25.6192],
+    "jeffreys bay": [-34.0507, 24.9102],
+    "port elizabeth": [-33.9608, 25.6022],
+    "gqeberha (port elizabeth)": [-33.9608, 25.6022],
+    "uitenhage": [-33.7674, 25.3971],
+    "grahamstown (makhanda)": [-33.3102, 26.5256],
+    "port alfred": [-33.5906, 26.8910]
+};
 
 const HANZEN_BRANCHES = {
     "boland": {
@@ -114,8 +198,10 @@ const HANZEN_BRANCHES = {
         mobile: "082 411 9694 / 083 414 7476",
         email: "admin@hanzen.co.za",
         hub: "Worcester Head Office (Serving up to Vredendal & Calvinia)",
-        mapImage: "assets/maps/boland-west-coast.jpg",
-        mapTitle: "Boland, Overberg & West Coast Route Map",
+        mapTitle: "Boland, Overberg & West Coast Live Map",
+        centerLat: -33.15,
+        centerLng: 19.35,
+        zoom: 7,
         perils: [
             "Vehicles up to 3.5 ton: All insured perils",
             "Householders: All insured perils & risk assessments",
@@ -123,6 +209,11 @@ const HANZEN_BRANCHES = {
             "Commercial: All perils except GIT, BI & Liability"
         ],
         routeNote: "<strong>Route Schedule:</strong> The Boland, Karoo, Overberg, Hessequa, West Coast and Namaqualand are served up to Vredendal and Calvinia. <strong>Vredenburg / West Coast is serviced every Tuesday and Thursday.</strong>",
+        corridors: [
+            { route: "N1 & Breede Valley", towns: "Paarl, Wellington, Worcester, Touwsrivier, Laingsburg, Sutherland, Fraserburg" },
+            { route: "N7 & West Coast (Tue/Thu)", towns: "Malmesbury, Moorreesburg, Vredenburg, Saldanha, Piketberg, Citrusdal, Vredendal, Calvinia" },
+            { route: "N2 & Overberg Coast", towns: "Grabouw, Caledon, Hermanus, Gansbaai, Bredasdorp, Agulhas, Swellendam, Riversdale, Stilbaai" }
+        ],
         towns: [
             "Agulhas", "Arniston", "Ashton", "Betties Bay", "Bitterfontein", "Bonnievale", "Botrivier",
             "Bredasdorp", "Breërivier", "Caledon", "Calvinia", "Carnarvon", "Ceres", "Citrusdal",
@@ -152,8 +243,10 @@ const HANZEN_BRANCHES = {
         mobile: "083 234 4078 (Field Adjuster)",
         email: "rina@hanzen.co.za",
         hub: "Upington Regional Office (Serving Northern Cape & Southern Namibia)",
-        mapImage: "assets/maps/northern-cape.jpg",
-        mapTitle: "Northern Cape & Southern Namibia Route Map",
+        mapTitle: "Northern Cape & Southern Namibia Live Map",
+        centerLat: -28.85,
+        centerLng: 20.45,
+        zoom: 6,
         perils: [
             "Vehicles up to 10 ton: All insured perils",
             "Householders: Burglary, theft & fire",
@@ -161,6 +254,11 @@ const HANZEN_BRANCHES = {
             "Southern Namibia Cross-Border Assessments"
         ],
         routeNote: "<strong>Regional Coverage:</strong> Northern Cape, Namaqualand, Kalahari mining corridor (Kathu, Sishen, Kuruman, Postmasburg) and <strong>Southern Namibia</strong> (Oranjemund, Karasburg, Noordoewer) are served directly from Upington.",
+        corridors: [
+            { route: "N14 Western & Namaqualand", towns: "Upington, Keimoes, Kakamas, Augrabies, Pofadder, Aggeneys, Springbok, Steinkopf, Port Nolloth" },
+            { route: "N14 Mining & Kalahari", towns: "Olifantshoek, Kathu, Sishen, Kuruman, Postmasburg, Danielskuil, Lime Acres, Hotazel" },
+            { route: "N10 & Southern Namibia", towns: "Groblershoop, Marydale, Prieska, Kenhardt, Brandvlei, Alexander Bay, Oranjemund, Noordoewer" }
+        ],
         towns: [
             "Aggeneys", "Alexander Bay", "Augrabies", "Brandvlei", "Carolusberg", "Concordia", "Copperton",
             "Danielskuil", "Griekwastad", "Groblershoop", "Grootdrink", "Hotazel", "Kakamas", "Karasburg (S. Namibia)",
@@ -182,8 +280,10 @@ const HANZEN_BRANCHES = {
         mobile: "082 411 9694",
         email: "abrieg@telkomsa.net",
         hub: "Cape Town Regional Office (Full Peninsula & Helderberg)",
-        mapImage: "assets/maps/cape-peninsula.jpg",
-        mapTitle: "Cape Peninsula & Metropolitan Suburbs Map",
+        mapTitle: "Cape Peninsula & Metropolitan Suburbs Live Map",
+        centerLat: -33.96,
+        centerLng: 18.58,
+        zoom: 9,
         perils: [
             "Vehicles up to 3.5 ton: All insured perils",
             "Householders: All insured perils & risk assessments",
@@ -191,6 +291,11 @@ const HANZEN_BRANCHES = {
             "Commercial: All perils except GIT, BI & Liability"
         ],
         routeNote: "<strong>Metropolitan Coverage:</strong> The entire Cape Peninsula, Northern Suburbs, Southern Suburbs, Atlantic Seaboard, West Coast corridor (Atlantis, Melkbosstrand, Table View) and Helderberg (Somerset West, Strand, Gordons Bay) are served daily.",
+        corridors: [
+            { route: "CBD, Atlantic & South Peninsula", towns: "Cape Town CBD, Sea Point, Camps Bay, Hout Bay, Claremont, Wynberg, Muizenberg, Fish Hoek, Simon's Town" },
+            { route: "N1 Northern Suburbs & Winelands", towns: "Bellville, Durbanville, Parow, Goodwood, Brackenfell, Kraaifontein, Kuils River, Stellenbosch" },
+            { route: "R27 West Coast & N2 Helderberg", towns: "Milnerton, Table View, Bloubergstrand, Melkbosstrand, Atlantis, Somerset West, Strand, Gordons Bay" }
+        ],
         towns: [
             "Athlone", "Atlantis", "Bellville", "Bergvliet", "Blackheath", "Bloubergstrand", "Boston",
             "Bothasig", "Brackenfell", "Brooklyn", "Camps Bay", "Cape Town City Centre", "Claremont",
@@ -217,8 +322,10 @@ const HANZEN_BRANCHES = {
         mobile: "079 469 3614 / 082 411 9694",
         email: "tonyla@vodamail.co.za",
         hub: "Bloemfontein Regional Office (Free State & Kimberley Corridor)",
-        mapImage: "assets/maps/free-state.jpg",
-        mapTitle: "Free State & Northern Cape Border Route Map",
+        mapTitle: "Free State & Kimberley Corridor Live Map",
+        centerLat: -28.85,
+        centerLng: 26.25,
+        zoom: 7,
         perils: [
             "Vehicles up to 3.5 ton: All insured perils (Motor Claims Specialist)",
             "Digital Photographic & Audatex Quoting",
@@ -226,6 +333,11 @@ const HANZEN_BRANCHES = {
             "N1 Corridor, Goldfields & Eastern Free State Coverage"
         ],
         routeNote: "<strong>Branch Scope Note:</strong> Bloemfontein and the surrounding area, the whole of the Free State, and the eastern part of the Northern Cape (Kimberley, Barkly West, Warrenton, Hartswater, Colesberg) are served for <strong>motor claims only</strong>.",
+        corridors: [
+            { route: "N1 Central & Southern Corridor", towns: "Colesberg, Gariepdam, Springfontein, Trompsburg, Edenburg, Reddersburg, Bloemfontein, Brandfort, Winburg, Kroonstad" },
+            { route: "Goldfields & Kimberley Border", towns: "Welkom, Virginia, Odendaalsrus, Hennenman, Bothaville, Hoopstad, Bultfontein, Kimberley, Barkly West, Warrenton" },
+            { route: "Eastern Free State & Lesotho", towns: "Thaba Nchu, Ladybrand, Clocolan, Ficksburg, Senekal, Bethlehem, Frankfort, Wepener, Smithfield, Aliwal North" }
+        ],
         towns: [
             "Aliwal North", "Barkly West", "Bethlehem", "Bethulie", "Bloemfontein", "Bloemhof", "Boshof",
             "Bothaville", "Brandfort", "Bultfontein", "Christiana", "Clocolan", "Colesberg", "De Aar",
@@ -251,8 +363,10 @@ const HANZEN_BRANCHES = {
         mobile: "044 696 5945 / 072 312 9993",
         email: "louis@hanzen.co.za",
         hub: "George / Mossel Bay Hub & Port Elizabeth (Gqeberha) Branch",
-        mapImage: "assets/maps/garden-route-eastern-cape.jpg",
-        mapTitle: "Garden Route, Karoo & Eastern Cape Route Map",
+        mapTitle: "Garden Route, Karoo & Eastern Cape Live Map",
+        centerLat: -33.45,
+        centerLng: 23.95,
+        zoom: 7,
         perils: [
             "Heavy Commercial Vehicles & Passenger Motor: All perils",
             "Householders: Burglary, theft & fire",
@@ -260,6 +374,11 @@ const HANZEN_BRANCHES = {
             "Commercial Claims & Small Marine Craft"
         ],
         routeNote: "<strong>Zero Travelling Fee Advantage:</strong> The Garden Route is served from our hub situated directly between <strong>George and Mossel Bay</strong> (thus we do not charge travelling fees to either town), supported by our full branch in <strong>Port Elizabeth (Gqeberha)</strong>.",
+        corridors: [
+            { route: "N2 Garden Route (Zero George/MB Fee)", towns: "Albertinia, Mossel Bay, Hartenbos, Great Brak River, George, Wilderness, Sedgefield, Knysna, Plettenberg Bay" },
+            { route: "N12 Klein Karoo & Great Karoo", towns: "Oudtshoorn, Calitzdorp, De Rust, Ladismith, Prince Albert, Beaufort West, Uniondale, Willowmore" },
+            { route: "N2 / N10 Eastern Cape & PE Hub", towns: "Joubertina, Kareedouw, Humansdorp, Jeffreys Bay, St Francis, Port Elizabeth, Uitenhage, Graaff-Reinet, Cradock, Grahamstown, Port Alfred" }
+        ],
         towns: [
             "Addo", "Adelaide", "Albertinia", "Alexandria", "Beaufort West", "Bedford", "Boesmansriviermond",
             "Calitzdorp", "Cookhouse", "Cradock", "Dana Bay", "De Rust", "Despatch (Kariega)", "Dysselsdorp",
@@ -426,7 +545,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const themePopover = document.getElementById("theme-studio-popover");
     const layoutPopover = document.getElementById("layout-studio-popover");
 
-    // Populate 10 Themes dynamically so every page shares identical list
     if (themeOptionsContainer) {
         themeOptionsContainer.innerHTML = HANZEN_THEMES.map((t) => `
             <button type="button" class="studio-option-card" data-theme-id="${t.id}" data-theme-name="${t.name}">
@@ -446,7 +564,6 @@ document.addEventListener("DOMContentLoaded", () => {
         `).join("");
     }
 
-    // Populate 6 Layouts dynamically so every page shares identical list
     if (layoutOptionsContainer) {
         layoutOptionsContainer.innerHTML = HANZEN_LAYOUTS.map((l) => `
             <button type="button" class="studio-option-card" data-layout-id="${l.id}" data-layout-name="${l.name}">
@@ -482,13 +599,11 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
             localStorage.setItem("hanzen_selected_layout", JSON.stringify({ id: layoutId, name: layoutName }));
         } catch (err) {}
-        // Trigger map resize if Leaflet is mounted
         if (window.hanzenLeafletMap) {
             setTimeout(() => window.hanzenLeafletMap.invalidateSize(), 350);
         }
     };
 
-    // Restore persisted theme & layout
     try {
         const storedTheme = JSON.parse(localStorage.getItem("hanzen_selected_theme") || "null");
         if (storedTheme && storedTheme.id) {
@@ -507,7 +622,6 @@ document.addEventListener("DOMContentLoaded", () => {
         applyLayout("sovereign-classic", "Sovereign Classic");
     }
 
-    // Bind Option Clicks
     document.querySelectorAll("[data-theme-id]").forEach((btn) => {
         btn.addEventListener("click", () => {
             applyTheme(btn.getAttribute("data-theme-id"), btn.getAttribute("data-theme-name"));
@@ -520,7 +634,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // Toggle Popovers
     const closeAllPopovers = () => {
         if (themePopover) themePopover.classList.remove("open");
         if (layoutPopover) layoutPopover.classList.remove("open");
@@ -565,7 +678,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Keyboard shortcuts: 1-0 for 10 Themes, Shift+1..6 for 6 Layouts
     const SHIFT_LAYOUT_MAP = { "!": 0, "@": 1, "#": 2, "$": 3, "%": 4, "^": 5 };
     document.addEventListener("keydown", (e) => {
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
@@ -584,8 +696,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // ========================================================================
-    // 3. PREDICTIVE SERVICE AREA & RESPONSIBLE ADJUSTER ENGINE
+    // 3. UNIFIED TABBED LOCATOR (TAB 1: TOWN SEARCH | TAB 2: DROP A PIN)
+    //    + LIVE OPENSTREETMAP / LEAFLET INTERACTIVE REGIONAL & NATIONAL MAP
     // ========================================================================
+    const modeTabs = document.querySelectorAll(".locator-mode-tab");
+    const tabPanels = document.querySelectorAll(".locator-tab-panel");
+
     const searchInput = document.getElementById("location-search-input");
     const clearBtn = document.getElementById("search-clear-btn");
     const dropdown = document.getElementById("predictive-dropdown");
@@ -608,21 +724,93 @@ document.addEventListener("DOMContentLoaded", () => {
     const callBranchBtn = document.getElementById("call-branch-btn");
 
     const mapCardTitle = document.getElementById("map-card-title");
-    const activeAreaMapImg = document.getElementById("active-area-map-img");
     const btnRegionalMap = document.getElementById("btn-regional-map");
     const btnNationalMap = document.getElementById("btn-national-map");
+    const btnUseMyGps = document.getElementById("btn-use-my-gps");
+    const corridorCardsList = document.getElementById("corridor-cards-list");
     const townCountBadge = document.getElementById("town-count-badge");
     const branchTownPills = document.getElementById("branch-town-pills");
-
-    const targetBranchSelect = document.getElementById("target-branch-select");
-    const claimTownInput = document.getElementById("claim-town-input");
-    const claimSubjectInput = document.getElementById("claim-subject-input");
+    const pinCoordsText = document.getElementById("pin-coords-text");
+    const nearestOfficeDistancePill = document.getElementById("nearest-office-distance");
 
     let currentActiveBranchId = "boland";
     let highlightedDropdownIndex = -1;
     let currentPredictions = [];
 
-    const renderBranchShowcase = (branchId, selectedTown = null) => {
+    // Initialize Live OpenStreetMap / Leaflet Map inside the Right Card
+    let map = null;
+    let userPinMarker = null;
+    let geodesicLine = null;
+    let selectedTownMarker = null;
+
+    const mapContainer = document.getElementById("hanzen-live-map");
+    if (mapContainer && typeof L !== "undefined") {
+        map = L.map("hanzen-live-map", {
+            center: [-33.15, 19.35],
+            zoom: 7,
+            scrollWheelZoom: false
+        });
+        window.hanzenLeafletMap = map;
+
+        L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; CARTO',
+            maxZoom: 18
+        }).addTo(map);
+
+        // Plot all 6 Hanzen regional offices + coverage circles on the live map
+        HANZEN_OFFICES_GPS.forEach((office) => {
+            L.circle([office.lat, office.lng], {
+                color: office.color,
+                fillColor: office.color,
+                fillOpacity: 0.12,
+                weight: 2,
+                radius: office.radiusKm * 1000
+            }).addTo(map);
+
+            const officeIcon = L.divIcon({
+                className: "hanzen-office-marker",
+                html: `<div style="width:32px;height:32px;border-radius:50%;background:#0d1828;border:2.5px solid #c5a059;color:#c5a059;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,0.5);font-size:13px;" title="${office.name}"><i class="fa-solid fa-building-shield"></i></div>`,
+                iconSize: [32, 32],
+                iconAnchor: [16, 16]
+            });
+
+            const marker = L.marker([office.lat, office.lng], { icon: officeIcon }).addTo(map);
+            marker.bindPopup(`
+                <div style="font-family:sans-serif;min-width:210px;">
+                    <strong style="color:#0d1828;font-size:13.5px;">${office.name}</strong><br>
+                    <span style="color:#525d6d;font-size:12px;">Responsible: <b>${office.responsible}</b></span><br>
+                    <a href="tel:${office.phone.replace(/\s+/g, '')}" style="color:#b08b47;font-weight:700;font-size:12px;">${office.phone}</a> •
+                    <a href="mailto:${office.email}" style="color:#b08b47;font-size:12px;">${office.email}</a>
+                </div>
+            `);
+            marker.on("click", () => {
+                renderBranchShowcase(office.branchId, office.city, false);
+            });
+        });
+    }
+
+    // Mode Tab Switching (Tab 1: Town Search vs Tab 2: Drop a Pin on Map)
+    modeTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+            const targetMode = tab.getAttribute("data-locator-mode");
+            modeTabs.forEach((t) => t.classList.toggle("active", t === tab));
+            tabPanels.forEach((panel) => {
+                panel.classList.toggle("active", panel.getAttribute("data-panel-mode") === targetMode);
+            });
+
+            if (targetMode === "pin-mode" && map) {
+                map.setView([-31.4, 21.8], 6);
+                if (btnNationalMap && btnRegionalMap) {
+                    btnNationalMap.classList.add("active");
+                    btnRegionalMap.classList.remove("active");
+                }
+            } else if (targetMode === "search-mode" && searchInput) {
+                searchInput.focus();
+            }
+        });
+    });
+
+    const renderBranchShowcase = (branchId, selectedTown = null, flyMap = true) => {
         const branch = HANZEN_BRANCHES[branchId];
         if (!branch || !selectedTownDisplay) return;
 
@@ -640,7 +828,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         if (selectedTown) {
-            bannerStatusLabel.textContent = `Selected Location Match • ${branch.title}`;
+            bannerStatusLabel.textContent = `Selected Location • ${branch.title}`;
             selectedTownDisplay.textContent = `${selectedTown} (${branch.title})`;
         } else {
             bannerStatusLabel.textContent = "Regional Branch Overview";
@@ -670,21 +858,32 @@ document.addEventListener("DOMContentLoaded", () => {
         callBranchBtn.setAttribute("href", `tel:${branch.phoneTel}`);
         callBranchBtn.innerHTML = `<i class="fa-solid fa-phone"></i> Call ${branch.phone}`;
 
-        instructBranchBtn.onclick = () => {
-            if (targetBranchSelect) targetBranchSelect.value = branch.email;
-            if (claimTownInput) claimTownInput.value = selectedTown || branch.title;
-            if (claimSubjectInput && selectedTown) {
-                claimSubjectInput.value = `New Claim Assessment — ${selectedTown} (${branch.title})`;
-            }
-        };
+        const subjectLabel = selectedTown
+            ? `Claim Assessment Instruction — ${selectedTown} (${branch.title})`
+            : `Claim Assessment Instruction — ${branch.title}`;
+        instructBranchBtn.setAttribute(
+            "href",
+            `mailto:${branch.email}?subject=${encodeURIComponent(subjectLabel)}`
+        );
+        instructBranchBtn.innerHTML = `<i class="fa-solid fa-envelope"></i> Email ${branch.email}`;
 
-        mapCardTitle.textContent = branch.mapTitle;
-        activeAreaMapImg.src = branch.mapImage;
-        if (btnRegionalMap && btnNationalMap) {
-            btnRegionalMap.classList.add("active");
-            btnNationalMap.classList.remove("active");
+        if (mapCardTitle) mapCardTitle.textContent = branch.mapTitle;
+
+        // Render Interactive Highway & Route Corridors (replaces static scanned map text)
+        if (corridorCardsList && branch.corridors) {
+            corridorCardsList.innerHTML = branch.corridors
+                .map(
+                    (c) => `
+                    <div class="corridor-card">
+                        <strong><i class="fa-solid fa-route" style="margin-right:4px;"></i>${c.route}</strong>
+                        <span>${c.towns}</span>
+                    </div>
+                `
+                )
+                .join("");
         }
 
+        // Update Town Pills
         townCountBadge.textContent = `${branch.towns.length} Towns & Suburbs`;
         branchTownPills.innerHTML = branch.towns
             .map((t) => {
@@ -706,10 +905,159 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (searchInput) searchInput.value = townName;
                 if (clearBtn) clearBtn.classList.add("visible");
                 if (dropdown) dropdown.classList.remove("open");
-                renderBranchShowcase(branchId, townName);
+                renderBranchShowcase(branchId, townName, true);
             });
         });
+
+        // Fly Live Map to the selected town or regional branch center
+        if (map && flyMap) {
+            if (selectedTownMarker) {
+                map.removeLayer(selectedTownMarker);
+                selectedTownMarker = null;
+            }
+
+            const townKey = selectedTown ? selectedTown.toLowerCase() : "";
+            const coords = TOWN_GPS_LOOKUP[townKey];
+
+            if (coords) {
+                map.setView(coords, 9, { animate: true });
+                const townIcon = L.divIcon({
+                    className: "hanzen-town-pin",
+                    html: `<div style="width:32px;height:32px;border-radius:50%;background:#c5a059;border:2.5px solid #0d1828;color:#0d1828;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,0.45);font-size:14px;"><i class="fa-solid fa-location-dot"></i></div>`,
+                    iconSize: [32, 32],
+                    iconAnchor: [16, 16]
+                });
+                selectedTownMarker = L.marker(coords, { icon: townIcon })
+                    .addTo(map)
+                    .bindPopup(`<strong>${selectedTown}</strong><br>Served by: ${branch.responsible} (${branch.phone})`)
+                    .openPopup();
+
+                if (pinCoordsText) {
+                    pinCoordsText.innerHTML = `<i class="fa-solid fa-location-dot"></i> ${selectedTown}: ${coords[0].toFixed(3)}°S, ${coords[1].toFixed(3)}°E`;
+                }
+                if (nearestOfficeDistancePill) {
+                    nearestOfficeDistancePill.textContent = `${branch.title} Hub`;
+                }
+            } else {
+                map.setView([branch.centerLat, branch.centerLng], branch.zoom, { animate: true });
+                if (pinCoordsText) {
+                    pinCoordsText.innerHTML = `<i class="fa-solid fa-compass"></i> ${branch.title} Jurisdiction`;
+                }
+                if (nearestOfficeDistancePill) {
+                    nearestOfficeDistancePill.textContent = `${branch.responsible} (${branch.phone})`;
+                }
+            }
+
+            if (btnRegionalMap && btnNationalMap) {
+                btnRegionalMap.classList.add("active");
+                btnNationalMap.classList.remove("active");
+            }
+        }
     };
+
+    // Pin Drop Evaluation on the Live Map
+    const evaluatePinDropOnMap = (lat, lng, labelPrefix = "Dropped Pin") => {
+        if (!map) return;
+
+        if (userPinMarker) map.removeLayer(userPinMarker);
+        if (geodesicLine) map.removeLayer(geodesicLine);
+        if (selectedTownMarker) {
+            map.removeLayer(selectedTownMarker);
+            selectedTownMarker = null;
+        }
+
+        const droppedPinIcon = L.divIcon({
+            className: "hanzen-dropped-pin",
+            html: `<div style="width:36px;height:36px;border-radius:50%;background:#dc2626;border:3px solid #ffffff;color:#ffffff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(220,38,38,0.65);font-size:15px;"><i class="fa-solid fa-location-pin"></i></div>`,
+            iconSize: [36, 36],
+            iconAnchor: [18, 18]
+        });
+
+        userPinMarker = L.marker([lat, lng], { icon: droppedPinIcon, draggable: true }).addTo(map);
+        userPinMarker.on("dragend", (ev) => {
+            const pos = ev.target.getLatLng();
+            evaluatePinDropOnMap(pos.lat, pos.lng, "Dragged Pin");
+        });
+
+        const ranked = HANZEN_OFFICES_GPS.map((off) => ({
+            ...off,
+            distanceKm: calculateDistanceKm(lat, lng, off.lat, off.lng)
+        })).sort((a, b) => a.distanceKm - b.distanceKm);
+
+        const closest = ranked[0];
+
+        geodesicLine = L.polyline(
+            [
+                [lat, lng],
+                [closest.lat, closest.lng]
+            ],
+            {
+                color: "#c5a059",
+                weight: 3,
+                dashArray: "8, 8"
+            }
+        ).addTo(map);
+
+        userPinMarker
+            .bindPopup(
+                `<div style="font-family:sans-serif;">
+                    <strong>Nearest Office: ${closest.city} (${closest.distanceKm} km)</strong><br>
+                    <span>Responsible: <b>${closest.responsible}</b></span><br>
+                    <a href="tel:${closest.phone.replace(/\s+/g, '')}" style="font-weight:700;color:#b08b47;">${closest.phone}</a>
+                </div>`
+            )
+            .openPopup();
+
+        if (pinCoordsText) {
+            pinCoordsText.innerHTML = `<i class="fa-solid fa-location-pin" style="color:#f87171;"></i> ${labelPrefix}: ${lat.toFixed(3)}°S, ${lng.toFixed(3)}°E`;
+        }
+        if (nearestOfficeDistancePill) {
+            nearestOfficeDistancePill.innerHTML = `<i class="fa-solid fa-route"></i> Closest: ${closest.city} (${closest.distanceKm} km)`;
+        }
+
+        // Update the Left Responsible Adjuster Card to the closest office without resetting map zoom
+        renderBranchShowcase(closest.branchId, `Pin ${closest.distanceKm} km from ${closest.city} Hub`, false);
+    };
+
+    if (map) {
+        map.on("click", (e) => {
+            evaluatePinDropOnMap(e.latlng.lat, e.latlng.lng, "Dropped Pin");
+        });
+    }
+
+    if (btnRegionalMap && btnNationalMap && map) {
+        btnRegionalMap.addEventListener("click", () => {
+            const branch = HANZEN_BRANCHES[currentActiveBranchId];
+            if (branch) {
+                map.setView([branch.centerLat, branch.centerLng], branch.zoom, { animate: true });
+                btnRegionalMap.classList.add("active");
+                btnNationalMap.classList.remove("active");
+            }
+        });
+
+        btnNationalMap.addEventListener("click", () => {
+            map.setView([-31.4, 21.8], 6, { animate: true });
+            btnNationalMap.classList.add("active");
+            btnRegionalMap.classList.remove("active");
+        });
+    }
+
+    if (btnUseMyGps && map) {
+        btnUseMyGps.addEventListener("click", () => {
+            if (!navigator.geolocation) return;
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    const { latitude, longitude } = pos.coords;
+                    map.setView([latitude, longitude], 8);
+                    evaluatePinDropOnMap(latitude, longitude, "Your GPS Location");
+                },
+                () => {
+                    map.setView([-33.6465, 19.4485], 8);
+                    evaluatePinDropOnMap(-33.6465, 19.4485, "Worcester HQ");
+                }
+            );
+        });
+    }
 
     const highlightMatch = (text, query) => {
         if (!query) return text;
@@ -722,7 +1070,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (searchInput) searchInput.value = prediction.town;
         if (clearBtn) clearBtn.classList.add("visible");
         if (dropdown) dropdown.classList.remove("open");
-        renderBranchShowcase(prediction.branchId, prediction.town);
+        renderBranchShowcase(prediction.branchId, prediction.town, true);
     };
 
     const updatePredictions = (rawQuery) => {
@@ -762,7 +1110,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         <i class="fa-solid fa-location-crosshairs"></i>
                         <div>
                             <div class="predictive-town-name">No exact town match for "${rawQuery}"</div>
-                            <small style="color: rgba(252,250,245,0.7);">Use the interactive <strong>Drop-a-Pin Map</strong> below to click the exact rural location and calculate the closest Hanzen office automatically!</small>
+                            <small style="color: rgba(252,250,245,0.75);">Switch to the <strong>Drop a Pin on Map</strong> tab or click anywhere on the live map to calculate the closest Hanzen office automatically!</small>
                         </div>
                     </div>
                 </div>
@@ -830,7 +1178,7 @@ document.addEventListener("DOMContentLoaded", () => {
             searchInput.value = "";
             clearBtn.classList.remove("visible");
             dropdown.classList.remove("open");
-            renderBranchShowcase(currentActiveBranchId, null);
+            renderBranchShowcase(currentActiveBranchId, null, true);
             searchInput.focus();
         });
     }
@@ -841,7 +1189,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (searchInput) searchInput.value = "";
             if (clearBtn) clearBtn.classList.remove("visible");
             if (dropdown) dropdown.classList.remove("open");
-            renderBranchShowcase(branchId, null);
+            renderBranchShowcase(branchId, null, true);
         });
     });
 
@@ -856,227 +1204,30 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-jump-branch]").forEach((node) => {
         node.addEventListener("click", () => {
             const bId = node.getAttribute("data-jump-branch");
-            renderBranchShowcase(bId, null);
+            renderBranchShowcase(bId, null, true);
             const serviceAreaSec = document.getElementById("service-area");
             if (serviceAreaSec) serviceAreaSec.scrollIntoView({ behavior: "smooth" });
         });
     });
 
-    if (btnRegionalMap && btnNationalMap) {
-        btnRegionalMap.addEventListener("click", () => {
-            const branch = HANZEN_BRANCHES[currentActiveBranchId];
-            if (branch) {
-                activeAreaMapImg.src = branch.mapImage;
-                mapCardTitle.textContent = branch.mapTitle;
-                btnRegionalMap.classList.add("active");
-                btnNationalMap.classList.remove("active");
-            }
-        });
-
-        btnNationalMap.addEventListener("click", () => {
-            activeAreaMapImg.src = "assets/maps/national-overview-map.jpg";
-            mapCardTitle.textContent = "Hanzen National 6-Branch Coverage Overview Map";
-            btnNationalMap.classList.add("active");
-            btnRegionalMap.classList.remove("active");
-        });
-    }
-
     if (selectedTownDisplay) {
-        renderBranchShowcase("boland", "Worcester");
+        renderBranchShowcase("boland", "Worcester", true);
     }
 
     // ========================================================================
-    // 4. INTERACTIVE DROP-A-PIN GPS MAP (LEAFLET + HAVERSINE NEAREST OFFICE)
-    // ========================================================================
-    const mapContainer = document.getElementById("hanzen-pin-map");
-    if (mapContainer && typeof L !== "undefined") {
-        const map = L.map("hanzen-pin-map", {
-            center: [-31.5, 22.0],
-            zoom: 6,
-            scrollWheelZoom: false
-        });
-        window.hanzenLeafletMap = map;
-
-        L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-            attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-            maxZoom: 18
-        }).addTo(map);
-
-        const officeIcon = L.divIcon({
-            className: "hanzen-office-marker",
-            html: `<div style="width:30px;height:30px;border-radius:50%;background:#0d1828;border:2.5px solid #c5a059;color:#c5a059;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.45);font-size:13px;"><i class="fa-solid fa-building-shield"></i></div>`,
-            iconSize: [30, 30],
-            iconAnchor: [15, 15]
-        });
-
-        const droppedPinIcon = L.divIcon({
-            className: "hanzen-dropped-pin",
-            html: `<div style="width:36px;height:36px;border-radius:50%;background:#dc2626;border:3px solid #ffffff;color:#ffffff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(220,38,38,0.6);font-size:15px;"><i class="fa-solid fa-location-pin"></i></div>`,
-            iconSize: [36, 36],
-            iconAnchor: [18, 18]
-        });
-
-        // Plot all 6 Hanzen regional offices + coverage circles
-        HANZEN_OFFICES_GPS.forEach((office) => {
-            L.circle([office.lat, office.lng], {
-                color: "#c5a059",
-                fillColor: "#c5a059",
-                fillOpacity: 0.08,
-                weight: 1.5,
-                radius: office.radiusKm * 1000
-            }).addTo(map);
-
-            const marker = L.marker([office.lat, office.lng], { icon: officeIcon }).addTo(map);
-            marker.bindPopup(`
-                <div style="font-family:sans-serif;min-width:200px;">
-                    <strong style="color:#0d1828;font-size:14px;">${office.name}</strong><br>
-                    <span style="color:#525d6d;font-size:12px;">Responsible: <b>${office.responsible}</b></span><br>
-                    <a href="tel:${office.phone.replace(/\s+/g, '')}" style="color:#b08b47;font-weight:700;font-size:12px;">${office.phone}</a> •
-                    <a href="mailto:${office.email}" style="color:#b08b47;font-size:12px;">${office.email}</a>
-                </div>
-            `);
-        });
-
-        let userMarker = null;
-        let connectorLine = null;
-
-        const pinCoordsText = document.getElementById("pin-coords-text");
-        const nearestOfficeName = document.getElementById("nearest-office-name");
-        const nearestOfficePerson = document.getElementById("nearest-office-person");
-        const nearestOfficeDistance = document.getElementById("nearest-office-distance");
-        const nearestOfficePhone = document.getElementById("nearest-office-phone");
-        const nearestOfficeEmail = document.getElementById("nearest-office-email");
-        const officeRankingList = document.getElementById("office-ranking-list");
-
-        const evaluatePinDrop = (lat, lng, labelPrefix = "Dropped Pin") => {
-            if (userMarker) map.removeLayer(userMarker);
-            if (connectorLine) map.removeLayer(connectorLine);
-
-            userMarker = L.marker([lat, lng], { icon: droppedPinIcon, draggable: true }).addTo(map);
-            userMarker.on("dragend", (ev) => {
-                const pos = ev.target.getLatLng();
-                evaluatePinDrop(pos.lat, pos.lng, "Dragged Pin");
-            });
-
-            // Compute distance to all 6 offices & sort ascending
-            const ranked = HANZEN_OFFICES_GPS.map((off) => ({
-                ...off,
-                distanceKm: calculateDistanceKm(lat, lng, off.lat, off.lng)
-            })).sort((a, b) => a.distanceKm - b.distanceKm);
-
-            const closest = ranked[0];
-
-            // Draw dashed geodesic line between dropped pin and closest Hanzen office
-            connectorLine = L.polyline(
-                [
-                    [lat, lng],
-                    [closest.lat, closest.lng]
-                ],
-                {
-                    color: "#c5a059",
-                    weight: 3,
-                    dashArray: "8, 8"
-                }
-            ).addTo(map);
-
-            if (pinCoordsText) {
-                pinCoordsText.textContent = `${labelPrefix}: ${lat.toFixed(4)}°S, ${lng.toFixed(4)}°E`;
-            }
-            if (nearestOfficeName) nearestOfficeName.textContent = closest.name;
-            if (nearestOfficePerson) nearestOfficePerson.textContent = `Responsible: ${closest.responsible}`;
-            if (nearestOfficeDistance) nearestOfficeDistance.textContent = `${closest.distanceKm} km`;
-            if (nearestOfficePhone) {
-                nearestOfficePhone.textContent = closest.phone;
-                nearestOfficePhone.setAttribute("href", `tel:${closest.phone.replace(/\s+/g, "")}`);
-            }
-            if (nearestOfficeEmail) {
-                nearestOfficeEmail.textContent = closest.email;
-                nearestOfficeEmail.setAttribute("href", `mailto:${closest.email}`);
-            }
-
-            if (officeRankingList) {
-                officeRankingList.innerHTML = ranked
-                    .map(
-                        (r, i) => `
-                        <li class="${i === 0 ? "nearest-highlight" : ""}" data-office-lat="${r.lat}" data-office-lng="${r.lng}" data-office-branch="${r.branchId}" data-office-city="${r.city}">
-                            <span>${i === 0 ? '<i class="fa-solid fa-trophy"></i> ' : ""}${r.city} (${r.responsible.split("&")[0].trim()})</span>
-                            <strong>${r.distanceKm} km</strong>
-                        </li>
-                    `
-                    )
-                    .join("");
-
-                officeRankingList.querySelectorAll("li").forEach((li) => {
-                    li.addEventListener("click", () => {
-                        const bId = li.getAttribute("data-office-branch");
-                        const city = li.getAttribute("data-office-city");
-                        renderBranchShowcase(bId, city);
-                    });
-                });
-            }
-
-            // Also sync the main Responsible Adjuster card above
-            renderBranchShowcase(closest.branchId, `Pin near ${closest.city} (${closest.distanceKm} km)`);
-        };
-
-        map.on("click", (e) => {
-            evaluatePinDrop(e.latlng.lat, e.latlng.lng, "Dropped Pin");
-        });
-
-        // Default initial pin drop at Beaufort West (Central Karoo) to demonstrate live calculation
-        evaluatePinDrop(-32.3567, 22.5830, "Sample Pin (Beaufort West)");
-
-        // Reset View & Use My GPS Location buttons
-        const btnResetMap = document.getElementById("btn-reset-pin-map");
-        if (btnResetMap) {
-            btnResetMap.addEventListener("click", () => {
-                map.setView([-31.5, 22.0], 6);
-            });
-        }
-
-        const btnMyGps = document.getElementById("btn-use-my-gps");
-        if (btnMyGps) {
-            btnMyGps.addEventListener("click", () => {
-                if (!navigator.geolocation) return;
-                navigator.geolocation.getCurrentPosition(
-                    (pos) => {
-                        const { latitude, longitude } = pos.coords;
-                        map.setView([latitude, longitude], 9);
-                        evaluatePinDrop(latitude, longitude, "Your GPS Location");
-                    },
-                    () => {
-                        // Fallback to Worcester HQ if geolocation declined
-                        map.setView([-33.6465, 19.4485], 8);
-                        evaluatePinDrop(-33.6465, 19.4485, "Worcester HQ");
-                    }
-                );
-            });
-        }
-    }
-
-    // ========================================================================
-    // 5. LIGHTBOX FOR ROUTE MAPS & INTERACTIVE PHOTOGRAPHY CARDS
+    // 4. LIGHTBOX FOR INTERACTIVE FIELD PHOTOGRAPHY CARDS
     // ========================================================================
     const lightboxModal = document.getElementById("lightbox-modal");
     const lightboxImg = document.getElementById("lightbox-img");
     const lightboxClose = document.getElementById("lightbox-close");
 
-    const openLightbox = (src) => {
-        if (lightboxModal && lightboxImg && src) {
-            lightboxImg.src = src;
-            lightboxModal.classList.add("open");
-        }
-    };
-
-    const mapLightboxTrigger = document.getElementById("map-lightbox-trigger");
-    if (mapLightboxTrigger && activeAreaMapImg) {
-        mapLightboxTrigger.addEventListener("click", () => openLightbox(activeAreaMapImg.src));
-    }
-
     document.querySelectorAll(".inspection-photo-card").forEach((card) => {
         card.addEventListener("click", () => {
             const img = card.querySelector("img");
-            if (img) openLightbox(img.src);
+            if (img && lightboxModal && lightboxImg) {
+                lightboxImg.src = img.src;
+                lightboxModal.classList.add("open");
+            }
         });
     });
 
@@ -1088,7 +1239,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ========================================================================
-    // 6. SERVICES FILTER, CLIENTS DIRECTORY & GEO FAQ ACCORDION
+    // 5. SERVICES FILTER, CLIENTS DIRECTORY & GEO FAQ ACCORDION
     // ========================================================================
     const filterBtns = document.querySelectorAll(".filter-btn");
     const serviceItems = document.querySelectorAll(".icon-list li[data-category]");
@@ -1130,7 +1281,6 @@ document.addEventListener("DOMContentLoaded", () => {
         clientFilterInput.addEventListener("input", (e) => renderClients(e.target.value));
     }
 
-    // FAQ Accordion
     document.querySelectorAll(".faq-question").forEach((btn) => {
         btn.addEventListener("click", () => {
             const item = btn.closest(".faq-item");
@@ -1138,9 +1288,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // ========================================================================
-    // 7. MOBILE MENU & CLAIM FORM DISPATCH
-    // ========================================================================
     const mobileToggle = document.querySelector(".mobile-menu-toggle");
     const nav = document.getElementById("main-nav");
 
@@ -1152,49 +1299,8 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    const inquiryPills = document.querySelectorAll(".inquiry-pill");
-    inquiryPills.forEach((pill) => {
-        pill.addEventListener("click", () => {
-            inquiryPills.forEach((p) => p.classList.remove("active"));
-            pill.classList.add("active");
-            const mode = pill.getAttribute("data-mode");
-            if (claimSubjectInput) {
-                if (mode === "certificate") {
-                    claimSubjectInput.value = "Request for R3,000,000 PI Cover & Level 4 BEE Certificates";
-                } else if (claimSubjectInput.value.includes("Request for R3,000,000")) {
-                    claimSubjectInput.value = "";
-                }
-            }
-        });
-    });
-
-    const claimForm = document.getElementById("claim-dispatch-form");
-    if (claimForm) {
-        claimForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-            const formData = new FormData(claimForm);
-            const insurer = formData.get("name") || "Insurer";
-            const email = formData.get("email") || "";
-            const branchEmail = formData.get("branch") || "admin@hanzen.co.za";
-            const town = formData.get("town") || "Regional Area";
-            const subject = formData.get("subject") || "New Claim Assessment Instruction";
-            const message = formData.get("message") || "";
-
-            const statusEl = document.getElementById("form-status");
-            if (statusEl) {
-                statusEl.classList.add("visible");
-                statusEl.innerHTML = `<i class="fa-solid fa-circle-check" style="color: var(--gold);"></i><div>Thank you, <strong>${insurer}</strong>. Your instruction for <strong>${town}</strong> has been prepared for dispatch to <strong>${branchEmail}</strong>.</div>`;
-            }
-
-            const body = encodeURIComponent(
-                `Insurer / Underwriter: ${insurer}\nHandler Email: ${email}\nLocation / Town of Loss: ${town}\nAssessment Reference: ${subject}\n\nInstruction Details:\n${message}`
-            );
-            window.location.href = `mailto:${branchEmail}?subject=${encodeURIComponent(`${subject} - ${town} (${insurer})`)}&body=${body}`;
-        });
-    }
-
     // ========================================================================
-    // 8. AMBIENT PARTICLE CANVAS IN HERO
+    // 6. AMBIENT PARTICLE CANVAS IN HERO
     // ========================================================================
     const canvas = document.getElementById("hero-canvas");
     if (canvas) {

@@ -1849,7 +1849,80 @@ section {
     font-size: 0.78rem;
 }
 
-/* Right Column: Regional Map & Interactive Town Roster */
+/* =========================================================================
+   UNIFIED TABBED LOCATOR (TOWN SEARCH TAB + DROP-A-PIN TAB) & LIVE MAP
+   ========================================================================= */
+.locator-mode-tabs {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(var(--gold-rgb), 0.35);
+    border-radius: 999px;
+    padding: 5px;
+    gap: 6px;
+    margin-bottom: 1.35rem;
+}
+
+.locator-mode-tab {
+    background: transparent;
+    border: none;
+    color: rgba(252, 250, 245, 0.8);
+    padding: 0.65rem 1.4rem;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition-smooth);
+}
+
+.locator-mode-tab:hover {
+    color: var(--gold-light);
+}
+
+.locator-mode-tab.active {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-hover) 100%);
+    color: var(--midnight-deep);
+    font-weight: 700;
+    box-shadow: var(--shadow-gold);
+}
+
+.locator-tab-panel {
+    display: none;
+}
+
+.locator-tab-panel.active {
+    display: block;
+}
+
+.pin-mode-instruction-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(var(--gold-rgb), 0.35);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.25rem;
+}
+
+.pin-mode-instruction-bar p {
+    font-size: 0.92rem;
+    color: #fcfaf5;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pin-mode-instruction-bar p i {
+    color: var(--gold);
+    font-size: 1.2rem;
+}
+
+/* Right Column: Live Interactive Leaflet Map & Highway Corridors */
 .area-map-card {
     background: var(--midnight);
     color: #fcfaf5;
@@ -1860,13 +1933,13 @@ section {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    gap: 1.15rem;
 }
 
 .area-map-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 0.9rem;
     gap: 0.7rem;
     flex-wrap: wrap;
 }
@@ -1879,67 +1952,111 @@ section {
 .map-Toggle-btns {
     display: flex;
     gap: 6px;
+    flex-wrap: wrap;
 }
 
 .map-view-btn {
     background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(var(--gold-rgb), 0.3);
+    border: 1px solid rgba(var(--gold-rgb), 0.35);
     color: #fcfaf5;
-    padding: 5px 10px;
+    padding: 6px 11px;
     border-radius: var(--radius-sm);
     font-size: 0.72rem;
+    font-family: var(--font-sans);
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: 0.2s ease;
 }
 
 .map-view-btn.active,
 .map-view-btn:hover {
     background: var(--gold);
     color: var(--midnight-deep);
-    font-weight: 600;
+    font-weight: 700;
 }
 
-/* Enhanced Interactive Route Map Frame */
-.map-visual-frame {
+.live-map-wrapper {
     position: relative;
-    background: radial-gradient(circle at center, #ffffff 0%, #f1ece1 100%);
     border-radius: var(--radius-md);
     overflow: hidden;
     border: 2px solid var(--gold);
-    height: 280px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.interactive-leaflet-map {
+    width: 100%;
+    height: 340px;
+    background: #0d1828;
+    z-index: 4;
+}
+
+.map-live-status-bar {
+    background: rgba(7, 13, 23, 0.92);
+    border-top: 1px solid rgba(var(--gold-rgb), 0.3);
+    padding: 0.6rem 0.95rem;
     display: flex;
     align-items: center;
-    justify-content: center;
-    cursor: zoom-in;
-    margin-bottom: 1.15rem;
-    box-shadow: inset 0 0 25px rgba(13, 24, 40, 0.12);
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    font-size: 0.75rem;
 }
 
-.map-visual-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    padding: 6px;
-    filter: contrast(1.08) saturate(1.05);
-    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.map-visual-frame:hover img {
-    transform: scale(1.06);
-}
-
-.map-zoom-hint {
-    position: absolute;
-    bottom: 10px;
-    right: 10px;
-    background: rgba(7, 13, 23, 0.88);
+.map-live-status-bar span.pin-coords {
+    font-family: var(--font-mono);
     color: var(--gold-light);
-    padding: 4px 11px;
+}
+
+.map-live-status-bar span.nearest-distance-pill {
+    background: rgba(var(--gold-rgb), 0.18);
+    border: 1px solid var(--gold);
+    color: #ffffff;
+    padding: 2px 10px;
     border-radius: 999px;
-    font-size: 0.7rem;
-    display: inline-flex;
+    font-weight: 700;
+}
+
+/* Interactive Route Corridors (Replaces Ugly Scanned Map Text) */
+.corridor-routes-box h5 {
+    font-family: var(--font-sans);
+    font-size: 0.73rem;
+    text-transform: uppercase;
+    letter-spacing: 1.1px;
+    color: var(--gold-light);
+    margin-bottom: 0.55rem;
+    display: flex;
     align-items: center;
-    gap: 5px;
-    border: 1px solid rgba(var(--gold-rgb), 0.45);
+    gap: 6px;
+}
+
+.corridor-cards-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 0.55rem;
+}
+
+.corridor-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(var(--gold-rgb), 0.25);
+    border-left: 3px solid var(--gold);
+    border-radius: var(--radius-sm);
+    padding: 0.55rem 0.75rem;
+    font-size: 0.74rem;
+}
+
+.corridor-card strong {
+    display: block;
+    color: var(--gold-light);
+    font-size: 0.75rem;
+    margin-bottom: 2px;
+}
+
+.corridor-card span {
+    color: rgba(252, 250, 245, 0.8);
+    line-height: 1.35;
+    display: block;
 }
 
 .town-roster-box h5 {
@@ -1948,7 +2065,7 @@ section {
     text-transform: uppercase;
     letter-spacing: 1.1px;
     color: var(--gold-light);
-    margin-bottom: 0.6rem;
+    margin-bottom: 0.55rem;
     display: flex;
     justify-content: space-between;
 }
@@ -1957,7 +2074,7 @@ section {
     display: flex;
     flex-wrap: wrap;
     gap: 5px;
-    max-height: 145px;
+    max-height: 125px;
     overflow-y: auto;
     padding-right: 4px;
 }
@@ -1984,151 +2101,6 @@ section {
     border-color: var(--gold);
     font-weight: 700;
     box-shadow: 0 0 12px rgba(var(--gold-rgb), 0.5);
-}
-
-/* =========================================================================
-   INTERACTIVE DROP-A-PIN GPS NEAREST OFFICE FINDER (LEAFLET MAP)
-   ========================================================================= */
-.pin-drop-locator-card {
-    background: var(--midnight);
-    color: #fcfaf5;
-    border-radius: var(--radius-lg);
-    padding: 2.2rem;
-    border: 1.5px solid rgba(var(--gold-rgb), 0.4);
-    box-shadow: var(--shadow-elevated);
-}
-
-.pin-drop-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-bottom: 1.35rem;
-}
-
-.pin-drop-header h3 {
-    color: var(--gold-light);
-    font-size: 1.45rem;
-}
-
-.pin-drop-header p {
-    font-size: 0.86rem;
-    color: rgba(252, 250, 245, 0.78);
-    margin-top: 3px;
-}
-
-.pin-drop-actions {
-    display: flex;
-    gap: 0.65rem;
-    flex-wrap: wrap;
-}
-
-.pin-action-btn {
-    background: rgba(var(--gold-rgb), 0.15);
-    border: 1px solid var(--gold);
-    color: var(--gold-light);
-    padding: 0.55rem 1rem;
-    border-radius: var(--radius-sm);
-    font-size: 0.76rem;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: 0.25s ease;
-}
-
-.pin-action-btn:hover {
-    background: var(--gold);
-    color: var(--midnight-deep);
-}
-
-.pin-map-split {
-    display: grid;
-    grid-template-columns: 1.35fr 0.65fr;
-    gap: 1.5rem;
-    align-items: stretch;
-}
-
-.interactive-leaflet-map {
-    width: 100%;
-    height: 410px;
-    border-radius: var(--radius-md);
-    border: 2px solid var(--gold);
-    overflow: hidden;
-    z-index: 5;
-    background: #0d1828;
-}
-
-.nearest-office-panel {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(var(--gold-rgb), 0.35);
-    border-radius: var(--radius-md);
-    padding: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
-.pin-coords-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: rgba(var(--gold-rgb), 0.14);
-    color: var(--gold-light);
-    border: 1px solid rgba(var(--gold-rgb), 0.35);
-    margin-bottom: 0.85rem;
-}
-
-.distance-badge-large {
-    background: linear-gradient(135deg, var(--gold), var(--gold-hover));
-    color: var(--midnight-deep);
-    padding: 0.75rem 1rem;
-    border-radius: var(--radius-sm);
-    margin: 0.85rem 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-weight: 700;
-}
-
-.distance-badge-large span.km-num {
-    font-family: var(--font-serif);
-    font-size: 1.45rem;
-}
-
-.office-ranking-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-    margin: 0.75rem 0 1rem;
-}
-
-.office-ranking-list li {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.76rem;
-    padding: 6px 9px;
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    cursor: pointer;
-    transition: 0.2s ease;
-}
-
-.office-ranking-list li:hover,
-.office-ranking-list li.nearest-highlight {
-    background: rgba(var(--gold-rgb), 0.18);
-    border-color: var(--gold);
-    color: var(--gold-light);
-    font-weight: 600;
 }
 
 /* =========================================================================

@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+
+# AI & Generative Search Crawlers (GEO Optimization)
+User-agent: GPTBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://reederdevelopments.github.io/hanzen/sitemap.xml

@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sovereign-gold">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hanzen Loss Adjusters (Established 1999) — Independent motor & non-motor insurance loss adjusters and assessors with 6 owner-managed branches across Western Cape, Northern Cape, Southern Namibia, Free State, Garden Route & Eastern Cape.">
+    <title>Hanzen Loss Adjusters | Established 1999 — Independent Loss Adjusting &amp; Assessing</title>
+    <link rel="icon" type="image/jpeg" href="assets/logos/hanzen-logo.jpg">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Top Utility Bar -->
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <a href="tel:0233427770"><i class="fa-solid fa-phone"></i> Head Office: 023 342 7770</a>
+            <a href="mailto:admin@hanzen.co.za"><i class="fa-solid fa-envelope"></i> admin@hanzen.co.za</a>
+            <span><i class="fa-solid fa-building-shield"></i> 6 Owner-Managed Regional Branches • No Sub-Contracting</span>
+        </div>
+        <div class="top-bar-right">
+            <span class="top-bar-badge"><span class="pulse-dot"></span> R3,000,000 PI Cover Per Branch • Level 4 BEE</span>
+            <a href="#service-area"><i class="fa-solid fa-magnifying-glass-location"></i> Find Your Area Adjuster</a>
+        </div>
+    </div>
+
+    <!-- Sticky Header with Top-Right Staff Theme Studio -->
+    <header>
+        <a href="#home" class="logo-container">
+            <div class="logo-mark-wrap">
+                <img src="assets/logos/hanzen-logo.jpg" alt="Hanzen Loss Adjusters Logo">
+            </div>
+            <div class="logo-text">
+                <h1>HANZEN</h1>
+                <p class="serif">Loss Adjusters • Est. 1999</p>
+            </div>
+        </a>
+
+        <nav id="main-nav">
+            <ul>
+                <li><a href="#home" class="active-link">Home</a></li>
+                <li><a href="#service-area">Service Area Lookup</a></li>
+                <li><a href="#services">Services &amp; Reporting</a></li>
+                <li><a href="#about">About HLA</a></li>
+                <li><a href="#clients">Our Clients (39)</a></li>
+                <li class="dropdown">
+                    <button type="button" class="dropbtn">Compliance <i class="fa-solid fa-chevron-down" style="font-size: 0.65rem;"></i></button>
+                    <div class="dropdown-content">
+                        <a href="#governance"><span>PI Cover (R3,000,000)</span> <i class="fa-solid fa-shield-halved"></i></a>
+                        <a href="#governance"><span>Level 4 BEE Status</span> <i class="fa-solid fa-certificate"></i></a>
+                        <a href="#governance"><span>Reporting Turnarounds</span> <i class="fa-solid fa-stopwatch"></i></a>
+                        <a href="#affiliations"><span>IMASA &amp; ILASA Affiliations</span> <i class="fa-solid fa-award"></i></a>
+                    </div>
+                </li>
+                <li><a href="#contact" class="nav-cta">Submit Claim</a></li>
+            </ul>
+        </nav>
+
+        <!-- Top-Right Design Studio Switcher & Mobile Menu Toggle -->
+        <div class="header-actions">
+            <div class="theme-switcher-wrapper">
+                <button type="button" id="theme-trigger-btn" class="theme-Trigger-btn" aria-label="Open Hanzen Staff Design Studio" aria-expanded="false">
+                    <span class="swatch-dot"></span>
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span class="btn-label-text" id="active-theme-label">Style: Sovereign Gold</span>
+                    <i class="fa-solid fa-chevron-down" style="font-size: 0.65rem;"></i>
+                </button>
+
+                <div id="theme-studio-popover" class="theme-studio-popover" role="dialog" aria-label="Hanzen Staff Theme Selector">
+                    <div class="studio-header">
+                        <div>
+                            <h4 class="serif"><i class="fa-solid fa-palette" style="color: var(--gold); margin-right: 6px;"></i>Hanzen Staff Design Studio</h4>
+                            <p>Select an award-winning visual edition below to preview live across the entire website.</p>
+                        </div>
+                        <button type="button" id="studio-close-btn" class="studio-close" aria-label="Close theme studio">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <div class="theme-options-list" id="theme-options-list">
+                        <button type="button" class="theme-option-card active" data-theme-id="sovereign-gold" data-theme-name="Sovereign Gold">
+                            <div class="theme-option-left">
+                                <div class="theme-swatches">
+                                    <span style="background: #0d1828;"></span>
+                                    <span style="background: #c5a059;"></span>
+                                    <span style="background: #fcfaf5;"></span>
+                                </div>
+                                <div class="theme-meta">
+                                    <strong>Sovereign Gold (WWLaw Match)</strong>
+                                    <small>Midnight Navy, Champagne Gold &amp; Playfair</small>
+                                </div>
+                            </div>
+                            <span class="theme-num-badge">Key 1</span>
+                        </button>
+
+                        <button type="button" class="theme-option-card" data-theme-id="hanzen-cobalt" data-theme-name="Hanzen Cobalt">
+                            <div class="theme-option-left">
+                                <div class="theme-swatches">
+                                    <span style="background: #091d36;"></span>
+                                    <span style="background: #2b8cbe;"></span>
+                                    <span style="background: #f4f8fb;"></span>
+                                </div>
+                                <div class="theme-meta">
+                                    <strong>Hanzen Heritage Cobalt</strong>
+                                    <small>Original Brand Blue, Platinum &amp; Outfit</small>
+                                </div>
+                            </div>
+                            <span class="theme-num-badge">Key 2</span>
+                        </button>
+
+                        <button type="button" class="theme-option-card" data-theme-id="cape-emerald" data-theme-name="Cape Emerald">
+                            <div class="theme-option-left">
+                                <div class="theme-swatches">
+                                    <span style="background: #07221b;"></span>
+                                    <span style="background: #c89d54;"></span>
+                                    <span style="background: #f7f6f0;"></span>
+                                </div>
+                                <div class="theme-meta">
+                                    <strong>Cape Emerald &amp; Champagne</strong>
+                                    <small>Private Wealth Green, Brass &amp; Cormorant</small>
+                                </div>
+                            </div>
+                            <span class="theme-num-badge">Key 3</span>
+                        </button>
+
+                        <button type="button" class="theme-option-card" data-theme-id="karoo-copper" data-theme-name="Karoo Copper">
+                            <div class="theme-option-left">
+                                <div class="theme-swatches">
+                                    <span style="background: #1c1917;"></span>
+                                    <span style="background: #c86d3b;"></span>
+                                    <span style="background: #faf7f2;"></span>
+                                </div>
+                                <div class="theme-meta">
+                                    <strong>Karoo Copper &amp; Slate</strong>
+                                    <small>Warm Charcoal, Terracotta Bronze &amp; Swiss Grid</small>
+                                </div>
+                            </div>
+                            <span class="theme-num-badge">Key 4</span>
+                        </button>
+
+                        <button type="button" class="theme-option-card" data-theme-id="obsidian-cyber" data-theme-name="Obsidian Cyber">
+                            <div class="theme-option-left">
+                                <div class="theme-swatches">
+                                    <span style="background: #060911;"></span>
+                                    <span style="background: #38bdf8;"></span>
+                                    <span style="background: #152036;"></span>
+                                </div>
+                                <div class="theme-meta">
+                                    <strong>Obsidian Cyber Insurtech</strong>
+                                    <small>Full Dark Glassmorphism, Electric Cyan &amp; Grotesk</small>
+                                </div>
+                            </div>
+                            <span class="theme-num-badge">Key 5</span>
+                        </button>
+                    </div>
+
+                    <div class="studio-footer">
+                        <span><i class="fa-solid fa-keyboard"></i> Quick switch: Press <kbd>1</kbd> – <kbd>5</kbd></span>
+                        <span id="studio-saved-indicator"><i class="fa-solid fa-check" style="color: var(--gold);"></i> Auto-saved</span>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="mobile-menu-toggle" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         HERO SECTION
+         ===================================================================== -->
+    <section id="home" class="hero reveal">
+        <div class="hero-bg-layer"></div>
+        <canvas id="hero-canvas" class="hero-canvas"></canvas>
+
+        <div class="hero-content">
+            <div class="hero-eyebrow">
+                <i class="fa-solid fa-compass-drafting"></i>
+                <span>Established 1999 • Independent Insurance Loss Adjusters &amp; Motor Assessors</span>
+            </div>
+            <h2>Excellence, <span class="gold-italic">Consistency</span> &amp; Reliability.</h2>
+            <p>An owner-managed loss adjusting practice with 6 dedicated regional branches across the Western Cape, Northern Cape, Southern Namibia, Free State, Garden Route, and Eastern Cape—delivering rapid, impartial assessments with zero sub-contracting.</p>
+            <div class="hero-actions">
+                <a href="#service-area" class="btn"><i class="fa-solid fa-magnifying-glass-location"></i> Find Responsible Adjuster by Town</a>
+                <a href="#contact" class="btn btn-outline"><i class="fa-solid fa-file-signature"></i> Instruct a New Claim</a>
+            </div>
+        </div>
+
+        <div class="hero-pillars">
+            <div class="hero-pillar">
+                <div class="hero-pillar-icon"><i class="fa-solid fa-user-check"></i></div>
+                <div>
+                    <h4>100% In-House Adjusters</h4>
+                    <span>Owner-managed branches with zero outsourcing or sub-contracting—every claim handled by HLA staff.</span>
+                </div>
+            </div>
+            <div class="hero-pillar">
+                <div class="hero-pillar-icon"><i class="fa-solid fa-bolt"></i></div>
+                <div>
+                    <h4>24h Appointment SLA</h4>
+                    <span>Insured contacted within 24 hours; motor reports filed within 2 days and non-motor in 3–7 working days.</span>
+                </div>
+            </div>
+            <div class="hero-pillar">
+                <div class="hero-pillar-icon"><i class="fa-solid fa-route"></i></div>
+                <div>
+                    <h4>Zero Cross-Border Travel Waste</h4>
+                    <span>Inter-branch co-operation routes every instruction to the closest branch, saving insurers travel fees.</span>
+                </div>
+            </div>
+            <div class="hero-pillar">
+                <div class="hero-pillar-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <div>
+                    <h4>R3M PI Cover &amp; Level 4 BEE</h4>
+                    <span>Each regional branch carries R3,000,000 Professional Indemnity cover with full Audatex integration.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="wave-divider"><svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path class="wave-fill-cream shape-fill" d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path></svg></div>
+    </section>
+
+    <!-- =====================================================================
+         INTERACTIVE PREDICTIVE SERVICE AREA COMMAND CENTER (#service-area)
+         ===================================================================== -->
+    <section id="service-area" class="reveal bg-cream">
+        <div class="section-header">
+            <span class="section-tag">National &amp; Regional Coverage</span>
+            <h2 class="section-title">Interactive Service Area &amp; Adjuster Lookup</h2>
+        </div>
+        <p class="section-subtitle">Type any town, suburb, or route across the Western Cape, Northern Cape, Southern Namibia, Free State, Garden Route, or Eastern Cape to see predictive matches and the exact branch &amp; responsible person.</p>
+
+        <div class="locator-shell">
+            <!-- Predictive Search Bar -->
+            <div class="search-command-box">
+                <div class="search-input-wrapper">
+                    <i class="fa-solid fa-location-dot search-icon"></i>
+                    <input
+                        type="text"
+                        id="location-search-input"
+                        class="location-search-input"
+                        placeholder="Type a town or suburb (e.g. Worcester, Upington, Bellville, Bloemfontein, George, Port Elizabeth, Springbok...)"
+                        autocomplete="off"
+                        aria-label="Search town or suburb for responsible loss adjuster"
+                    >
+                    <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Clear location search">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+
+                    <!-- Predictive Autocomplete Dropdown -->
+                    <div id="predictive-dropdown" class="predictive-dropdown" role="listbox"></div>
+                </div>
+
+                <!-- Instant Sample Location Chips -->
+                <div class="quick-town-bar">
+                    <span class="quick-town-label"><i class="fa-solid fa-bolt"></i> Instant Lookup:</span>
+                    <button type="button" class="quick-town-chip" data-town="Worcester">Worcester</button>
+                    <button type="button" class="quick-town-chip" data-town="Vredenburg">Vredenburg</button>
+                    <button type="button" class="quick-town-chip" data-town="Upington">Upington</button>
+                    <button type="button" class="quick-town-chip" data-town="Springbok">Springbok</button>
+                    <button type="button" class="quick-town-chip" data-town="Cape Town City Centre">Cape Town CBD</button>
+                    <button type="button" class="quick-town-chip" data-town="Stellenbosch">Stellenbosch</button>
+                    <button type="button" class="quick-town-chip" data-town="Bloemfontein">Bloemfontein</button>
+                    <button type="button" class="quick-town-chip" data-town="Welkom">Welkom</button>
+                    <button type="button" class="quick-town-chip" data-town="George">George</button>
+                    <button type="button" class="quick-town-chip" data-town="Mossel Bay">Mossel Bay</button>
+                    <button type="button" class="quick-town-chip" data-town="Port Elizabeth">Port Elizabeth</button>
+                </div>
+            </div>
+
+            <!-- Regional Branch Selector Tabs -->
+            <div class="branch-tabs-bar" id="branch-tabs-bar">
+                <button type="button" class="branch-tab-btn active" data-branch="boland">
+                    <i class="fa-solid fa-mountain-sun"></i> Boland &amp; West Coast
+                </button>
+                <button type="button" class="branch-tab-btn" data-branch="northern-cape">
+                    <i class="fa-solid fa-compass"></i> Northern Cape &amp; S. Namibia
+                </button>
+                <button type="button" class="branch-tab-btn" data-branch="cape-peninsula">
+                    <i class="fa-solid fa-water"></i> Cape Peninsula
+                </button>
+                <button type="button" class="branch-tab-btn" data-branch="free-state">
+                    <i class="fa-solid fa-road"></i> Free State
+                </button>
+                <button type="button" class="branch-tab-btn" data-branch="garden-route">
+                    <i class="fa-solid fa-tree"></i> Garden Route &amp; Eastern Cape
+                </button>
+            </div>
+
+            <!-- Dynamic Result Showcase: Responsible Adjuster (Left) + Regional Map & Roster (Right) -->
+            <div class="area-result-grid">
+                <!-- Left Card: Responsible Person & Branch Details -->
+                <div class="responsible-card" id="responsible-card">
+                    <div>
+                        <div class="selected-location-banner" id="selected-location-banner">
+                            <div>
+                                <small id="banner-status-label">Active Jurisdiction</small>
+                                <h4 class="serif" id="selected-location-heading">
+                                    <i class="fa-solid fa-location-crosshairs" style="color: var(--gold);"></i>
+                                    <span id="selected-town-display">Worcester &amp; Boland Region</span>
+                                </h4>
+                            </div>
+                            <span class="verified-coverage-pill"><i class="fa-solid fa-circle-check"></i> Direct HLA Coverage</span>
+                        </div>
+
+                        <div class="adjuster-header">
+                            <div>
+                                <span class="adjuster-role-tag" id="adjuster-branch-tag">WORCESTER BRANCH • BOLAND &amp; WEST COAST</span>
+                                <h3 class="serif" id="adjuster-name">Andre Hanzen</h3>
+                                <div class="adjuster-branch-subtitle" id="adjuster-role-subtitle">Chief Executive Officer &amp; Regional Adjuster (Co-ordinator: Erich Hanzen)</div>
+                            </div>
+                            <div class="adjuster-avatar-badge" id="adjuster-initials">AH</div>
+                        </div>
+
+                        <div class="adjuster-contact-grid">
+                            <div class="adjuster-contact-box">
+                                <i class="fa-solid fa-phone-volume"></i>
+                                <div>
+                                    <small>Branch Telephone</small>
+                                    <a href="tel:0233427770" id="adjuster-phone">023 342 7770</a>
+                                </div>
+                            </div>
+                            <div class="adjuster-contact-box">
+                                <i class="fa-solid fa-envelope-open-text"></i>
+                                <div>
+                                    <small>Direct Dispatch Email</small>
+                                    <a href="mailto:admin@hanzen.co.za" id="adjuster-email">admin@hanzen.co.za</a>
+                                </div>
+                            </div>
+                            <div class="adjuster-contact-box">
+                                <i class="fa-solid fa-mobile-screen-button"></i>
+                                <div>
+                                    <small>Mobile / Urgent Standby</small>
+                                    <span id="adjuster-mobile">082 411 9694 / 083 414 7476</span>
+                                </div>
+                            </div>
+                            <div class="adjuster-contact-box">
+                                <i class="fa-solid fa-building-flag"></i>
+                                <div>
+                                    <small>Dispatch Hub</small>
+                                    <span id="adjuster-hub">Worcester Regional Office</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="adjuster-perils-list">
+                            <h5><i class="fa-solid fa-clipboard-check" style="color: var(--gold); margin-right: 6px;"></i> Authorized Assessment Scope in This Area</h5>
+                            <div class="peril-badges" id="adjuster-perils"></div>
+                        </div>
+
+                        <div class="route-schedule-note" id="adjuster-route-note"></div>
+                    </div>
+
+                    <div class="adjuster-cta-row">
+                        <a href="#contact" id="instruct-branch-btn" class="btn">
+                            <i class="fa-solid fa-paper-plane"></i> Instruct Claim in This Area
+                        </a>
+                        <a href="tel:0233427770" id="call-branch-btn" class="btn btn-outline" style="color: var(--text-main); border-color: var(--gold);">
+                            <i class="fa-solid fa-phone"></i> Call Branch Direct
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Card: Regional Route Map & Clickable Town Pills -->
+                <div class="area-map-card">
+                    <div>
+                        <div class="area-map-top">
+                            <h4 class="serif" id="map-card-title">Boland &amp; West Coast Route Map</h4>
+                            <div class="map-Toggle-btns">
+                                <button type="button" class="map-view-btn active" id="btn-regional-map">Regional Map</button>
+                                <button type="button" class="map-view-btn" id="btn-national-map">National Overview</button>
+                            </div>
+                        </div>
+
+                        <div class="map-visual-frame" id="map-lightbox-trigger" title="Click to enlarge high-resolution map">
+                            <img src="assets/maps/boland-west-coast.jpg" alt="Hanzen Regional Service Area Map" id="active-area-map-img">
+                            <span class="map-zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Click Map to Enlarge</span>
+                        </div>
+                    </div>
+
+                    <div class="town-roster-box">
+                        <h5>
+                            <span><i class="fa-solid fa-map-pin" style="color: var(--gold); margin-right: 5px;"></i> Towns &amp; Suburbs Served by This Branch</span>
+                            <span id="town-count-badge">64 Locations</span>
+                        </h5>
+                        <div class="town-pills-scroll" id="branch-town-pills"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="wave-divider"><svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path class="wave-fill-white shape-fill" d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path></svg></div>
+    </section>
+
+    <!-- =====================================================================
+         ASSESSMENT SERVICES & REPORTING STANDARDS (#services)
+         ===================================================================== -->
+    <section id="services" class="reveal bg-white">
+        <div class="section-header">
+            <span class="section-tag">Comprehensive Technical Assessments</span>
+            <h2 class="section-title">Assessment Services &amp; Reporting</h2>
+        </div>
+        <p class="section-subtitle">Hanzen Loss Adjusters specialises in personal, commercial, motor, and non-motor claims across all insured perils—backed by comprehensive forensic investigation and concise English PDF reporting.</p>
+
+        <div class="services-container">
+            <div>
+                <div class="service-filter-bar">
+                    <button type="button" class="filter-btn active" data-filter="all">All Assessment Services (8)</button>
+                    <button type="button" class="filter-btn" data-filter="motor">Motor &amp; Heavy Commercial</button>
+                    <button type="button" class="filter-btn" data-filter="property">Property &amp; Domestic</button>
+                    <button type="button" class="filter-btn" data-filter="specialist">Commercial, Marine &amp; Investigations</button>
+                </div>
+
+                <ul class="icon-list">
+                    <li data-category="motor">
+                        <div>
+                            <div class="icon-list-title"><i class="fa-solid fa-car-side"></i> Vehicles (Up to 3.5 &amp; 10 Ton)</div>
+                            <div class="icon-list-desc">Comprehensive on-site and digital assessments across all insured perils for passenger vehicles, light delivery vehicles (LDVs), SUVs, and up to 10-ton regional carriers.</div>
+                        </div>
+                        <a href="#contact" data-service="Motor Vehicle Assessment (Up to 3.5t / 10t)" class="service-card-link">Instruct Assessment <i class="fa-solid fa-arrow-right"></i></a>
+                    </li>
+
+                    <li data-category="motor">
+                        <div>
+                            <div class="icon-list-title"><i class="fa-solid fa-truck-moving"></i> Heavy Commercial Vehicles</div>
+                            <div class="icon-list-desc">Specialized technical loss adjusting for heavy commercial trucks, articulated trailers, buses, and yellow plant machinery across all insured perils.</div>
+                        </div>
+                        <a href="#contact" data-service="Heavy Commercial Vehicle Assessment" class="service-card-link">Instruct Assessment <i class="fa-solid fa-arrow-right"></i></a>
+                    </li>
+
+                    <li data-category="property">
+                        <div>
+                            <div class="icon-list-title"><i class="fa-solid fa-house-chimney-crack"></i> House Owners (Buildings)</div>
+                            <div class="icon-list-desc">Structural building claims for all insured perils including storm, wind, fire, water, impact, faulty workmanship, and pre-insurance risk assessments.</div>
+                        </div>
+                        <a href="#contact" data-service="House Owners Building Claim" class="service-card-link">Instruct Assessment <i class="fa-solid fa-arrow-right"></i></a>
+                    </li>
+
+                    <li data-category="property">
+                        <div>
+                            <div class="icon-list-title"><i class="fa-solid fa-couch"></i> Householders (Contents)</div>
+                            <div class="icon-list-desc">Thorough domestic contents verification and quantum costing for burglary, forced entry, theft, fire, accidental damage, and all insured perils.</div>
+                        </div>
+                        <a href="#contact" data-service="Householders Contents Claim" class="service-card-link">Instruct Assessment <i class="fa-solid fa-arrow-right"></i></a>
+                    </li>
+
+                    <li data-category="specialist">
+                        <div>
+                            <div class="icon-list-title"><i class="fa-solid fa-building-columns"></i> Commercial Property Claims</div>
+                            <div class="icon-list-desc">Multi-peril commercial loss adjusting, stock-in-trade verifications, and pre-risk surveys (all perils except GIT, Business Interruption &amp; Liability).</div>
+                        </div>
+                        <a href="#contact" data-service="Commercial Property Claim" class="service-card-link">Instruct Assessment <i class="fa-solid fa-arrow-right"></i></a>
+                    </li>
+
+                    <li data-category="specialist">
+                        <div>
+                            <div class="icon-list-title"><i class="fa-solid fa-anchor"></i> Small Marine Craft</div>
+                            <div class="icon-list-desc">Dedicated hull, outboard motor, and leisure craft damage assessments across the Garden Route, Cape Peninsula, West Coast, and Eastern Cape.</div>
+                        </div>
+                        <a href="#contact" data-service="Small Marine Craft Assessment" class="service-card-link">Instruct Assessment <i class="fa-solid fa-arrow-right"></i></a>
+                    </li>
+
+                    <li data-category="specialist">
+                        <div>
+                            <div class="icon-list-title"><i class="fa-solid fa-magnifying-glass-chart"></i> Forensic Claim Investigations</div>
+                            <div class="icon-list-desc">We provide in-depth merit and quantum investigation services across all our motor and non-motor assessment disciplines to verify policy response.</div>
+                        </div>
+                        <a href="#contact" data-service="Claim Investigation Mandate" class="service-card-link">Instruct Investigation <i class="fa-solid fa-arrow-right"></i></a>
+                    </li>
+
+                    <li data-category="motor">
+                        <div>
+                            <div class="icon-list-title"><i class="fa-solid fa-file-pdf"></i> Audatex &amp; PDF Reporting</div>
+                            <div class="icon-list-desc">Decision-ready English reports accompanied by digital photographs and scanned repairer quotes, delivered in Adobe PDF format and tailored to insurer formats.</div>
+                        </div>
+                        <a href="#contact" data-service="Custom SLA Reporting Setup" class="service-card-link">Configure SLA Format <i class="fa-solid fa-arrow-right"></i></a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Visual Field Inspection Cards using Downloaded Hanzen Photography -->
+            <div class="inspection-visual-trio">
+                <div class="inspection-photo-card">
+                    <img src="assets/images/motor-inspector.jpg" alt="Hanzen Motor Insurance Inspector">
+                    <div class="inspection-photo-overlay">
+                        <span>2-Day Report Turnaround</span>
+                        <h4 class="serif">Light &amp; Passenger Motor Claims</h4>
+                    </div>
+                </div>
+                <div class="inspection-photo-card">
+                    <img src="assets/images/truck-accident.jpg" alt="Hanzen Heavy Commercial Truck Accident Inspection">
+                    <div class="inspection-photo-overlay">
+                        <span>All Insured Perils</span>
+                        <h4 class="serif">Heavy Commercial &amp; Fleet</h4>
+                    </div>
+                </div>
+                <div class="inspection-photo-card">
+                    <img src="assets/images/home-inspector.jpg" alt="Hanzen Property Loss Adjuster Inspecting Home">
+                    <div class="inspection-photo-overlay">
+                        <span>3–7 Working Days SLA</span>
+                        <h4 class="serif">House Owners, Contents &amp; Risk</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reporting Standards & Turnaround Guarantee Banner -->
+            <div class="correspondent-showcase">
+                <div>
+                    <span class="section-tag" style="color: var(--gold-light);">Decision-Focused Reporting Standards</span>
+                    <h3 class="serif">“What You Need — Not Filled With What Is Nice To Have”</h3>
+                    <p>All reports are compiled in clear English and structured so claims handlers and underwriters can make immediate, informed decisions. Every final report is accompanied by high-resolution digital photographs and scanned quotations in PDF Acrobat format.</p>
+                    <p style="font-size: 0.94rem; color: rgba(252, 250, 245, 0.78);">Should your company require specific information or bespoke layout templates, we amend our reporting format to accommodate your exact SLA requirements. Insurers and underwriters are updated regularly throughout the lifecycle of every claim.</p>
+
+                    <div class="correspondent-pills">
+                        <span class="correspondent-pill"><i class="fa-solid fa-clock"></i> Client Contacted Within 24 Hours</span>
+                        <span class="correspondent-pill"><i class="fa-solid fa-car"></i> Motor Reports: Within 2 Days of Assessment</span>
+                        <span class="correspondent-pill"><i class="fa-solid fa-house"></i> Non-Motor Reports: 3 – 7 Working Days</span>
+                        <span class="correspondent-pill"><i class="fa-solid fa-bolt"></i> Priority / Urgent Claims Fast-Tracked</span>
+                    </div>
+                </div>
+
+                <div class="correspondent-cta-box">
+                    <i class="fa-solid fa-file-shield" style="font-size: 2.2rem; color: var(--gold); margin-bottom: 0.9rem;"></i>
+                    <h4 class="serif">Active Insurer SLAs</h4>
+                    <p>Trusted SLA partner to Old Mutual Insure, Bryte, Santam, Alexander Forbes, Hollard, and 34+ leading underwriters.</p>
+                    <a href="#contact" class="btn" style="width: 100%;">Instruct Our Team</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="wave-divider"><svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path class="wave-fill-cream shape-fill" d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path></svg></div>
+    </section>
+
+    <!-- =====================================================================
+         ABOUT HANZEN LOSS ADJUSTERS & 6-BRANCH NETWORK (#about)
+         ===================================================================== -->
+    <section id="about" class="reveal bg-cream">
+        <div class="section-header">
+            <span class="section-tag">Established 1999 in Worcester</span>
+            <h2 class="section-title">About Hanzen Loss Adjusters</h2>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-content">
+                <div class="about-lead">
+                    “We do not outsource or sub-contract—all assessments are conducted by Hanzen Loss Adjuster employees across our 6 owner-managed branches.”
+                </div>
+                <p><strong>Hanzen Loss Adjusters (HLA)</strong> was established in 1999 in Worcester, initially serving the Boland, Karoo, Overberg, West Coast, and Namaqualand. Through decades of sound leadership and supplier relationships dating back to 1999, we have expanded to <strong>6 owner-managed branches</strong> covering the Western Cape, Northern Cape, Southern Namibia, Free State, Garden Route / Southern Cape, and Eastern Cape.</p>
+                <p>Our branches operate under a formal <strong>inter-branch co-operation agreement</strong>: if a claim is received outside a branch’s immediate territory, it is automatically forwarded to the closest Hanzen branch and the claims operator is notified immediately. This eliminates cross-region travel surcharges for the insurer.</p>
+                <p>During catastrophic weather events or regional disasters, our branches pool technical expertise, share workloads, and operate on a unified reporting standard so turnaround times never falter.</p>
+
+                <div class="about-signature">
+                    <div class="about-signature-left">
+                        <img src="assets/images/andre-signature.jpg" alt="Andre Hanzen Signature" class="about-signature-img">
+                        <div class="about-signature-text">
+                            <strong>Andre Hanzen</strong>
+                            <span>Chief Executive Officer • Founded 1999</span>
+                        </div>
+                    </div>
+                    <span class="top-bar-badge" style="color: var(--text-main); border-color: var(--gold);">Zero Sub-Contracting Guarantee</span>
+                </div>
+            </div>
+
+            <!-- Interactive 6-Branch Network Hub Card -->
+            <div class="precinct-card">
+                <div class="precinct-header">
+                    <div>
+                        <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gold-light);">Co-operative Regional Network</span>
+                        <h3 class="serif">Our 6 Regional Branches</h3>
+                    </div>
+                    <span class="precinct-hub-badge"><i class="fa-solid fa-network-wired"></i> Click to Inspect</span>
+                </div>
+
+                <div class="precinct-nodes">
+                    <div class="precinct-node" data-jump-branch="boland">
+                        <div class="precinct-node-left">
+                            <i class="fa-solid fa-mountain-sun"></i>
+                            <div>
+                                <strong>Worcester HQ (Boland &amp; West Coast)</strong>
+                                <small>Andre Hanzen &amp; Erich Hanzen • 023 342 7770</small>
+                            </div>
+                        </div>
+                        <span class="precinct-distance">Est. 1999</span>
+                    </div>
+
+                    <div class="precinct-node" data-jump-branch="northern-cape">
+                        <div class="precinct-node-left">
+                            <i class="fa-solid fa-sun"></i>
+                            <div>
+                                <strong>Upington (Northern Cape &amp; S. Namibia)</strong>
+                                <small>Rina / Gerrit Hough • 054 331 3981</small>
+                            </div>
+                        </div>
+                        <span class="precinct-distance">Up to 10t</span>
+                    </div>
+
+                    <div class="precinct-node" data-jump-branch="cape-peninsula">
+                        <div class="precinct-node-left">
+                            <i class="fa-solid fa-city"></i>
+                            <div>
+                                <strong>Cape Town (Cape Peninsula)</strong>
+                                <small>Abrie Goosen &amp; Andre Hanzen • 021 981 9132</small>
+                            </div>
+                        </div>
+                        <span class="precinct-distance">68 Suburbs</span>
+                    </div>
+
+                    <div class="precinct-node" data-jump-branch="free-state">
+                        <div class="precinct-node-left">
+                            <i class="fa-solid fa-road"></i>
+                            <div>
+                                <strong>Bloemfontein (Free State &amp; N. Cape)</strong>
+                                <small>Tony Drury • 079 469 3614</small>
+                            </div>
+                        </div>
+                        <span class="precinct-distance">Motor Specialist</span>
+                    </div>
+
+                    <div class="precinct-node" data-jump-branch="garden-route">
+                        <div class="precinct-node-left">
+                            <i class="fa-solid fa-water"></i>
+                            <div>
+                                <strong>George / Mossel Bay &amp; Port Elizabeth</strong>
+                                <small>Louis v.d. Westhuizen, Neil Randall &amp; Leon Swart • 044 696 5945</small>
+                            </div>
+                        </div>
+                        <span class="precinct-distance">No George/MB Travel Fee</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="wave-divider"><svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path class="wave-fill-white shape-fill" d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path></svg></div>
+    </section>
+
+    <!-- =====================================================================
+         OUR CLIENTS & INSURER PANEL (#clients)
+         ===================================================================== -->
+    <section id="clients" class="reveal bg-white">
+        <div class="section-header">
+            <span class="section-tag">Trusted Industry Panel</span>
+            <h2 class="section-title">Insurers &amp; Underwriting Clients</h2>
+        </div>
+        <p class="section-subtitle">Appointed by 39+ premier South African insurers, underwriting management agencies (UMAs), fleet administrators, and corporate brokers since 1999.</p>
+
+        <div class="clients-container">
+            <div class="client-search-row">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="client-filter-input" placeholder="Filter our 39+ insurer &amp; underwriter clients..." aria-label="Filter insurer clients">
+            </div>
+
+            <div class="clients-grid" id="clients-grid"></div>
+        </div>
+
+        <div class="wave-divider"><svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path class="wave-fill-cream shape-fill" d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path></svg></div>
+    </section>
+
+    <!-- =====================================================================
+         COMPLIANCE, PI COVER, BEE STATUS & AFFILIATIONS (#governance)
+         ===================================================================== -->
+    <section id="governance" class="reveal bg-cream">
+        <div class="section-header">
+            <span class="section-tag">Governance &amp; Accreditation</span>
+            <h2 class="section-title">PI Cover, BEE Status &amp; Affiliations</h2>
+        </div>
+
+        <div class="governance-grid">
+            <div class="gov-card">
+                <div class="gov-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3>Professional Indemnity Cover</h3>
+                <div class="gov-metric">R 3,000,000.00</div>
+                <p>Each Hanzen Loss Adjusters branch maintains its own dedicated R3,000,000.00 Professional Indemnity cover limit. Policy certificates are forwarded immediately upon request.</p>
+            </div>
+
+            <div class="gov-card">
+                <div class="gov-icon"><i class="fa-solid fa-award"></i></div>
+                <h3>Enterprise BEE Status</h3>
+                <div class="gov-metric">Level 4 Rated</div>
+                <p>Hanzen Loss Adjusters has been rated as a <strong>Level 4 Enterprise</strong>, supporting South African insurers and underwriting managers with compliant procurement recognition.</p>
+            </div>
+
+            <div class="gov-card">
+                <div class="gov-icon"><i class="fa-solid fa-stopwatch-20"></i></div>
+                <h3>SLA Turnaround Guarantee</h3>
+                <div class="gov-metric">24h – 48h</div>
+                <p>Insured contacted within 24 hours to set up inspection. Motor reports submitted within 2 days of assessment; Non-Motor reports within 3–7 working days.</p>
+            </div>
+        </div>
+
+        <div id="affiliations" class="affiliations-bar">
+            <h4>Affiliated &amp; Accredited Industry Bodies (IMASA • ILASA • MVAASA • Audatex • VDQ)</h4>
+            <div class="affiliation-logos">
+                <img src="assets/logos/ilasa.jpg" alt="The Institute of Loss Adjusters of Southern Africa (ILASA)" title="Institute of Loss Adjusters of Southern Africa">
+                <img src="assets/logos/imasa.jpg" alt="Institute of Motor Assessors South Africa (IMASA)" title="Institute of Motor Assessors South Africa">
+                <img src="assets/logos/mvaasa.jpg" alt="MVAASA Motor Vehicle Assessors Association" title="Motor Vehicle Assessors Association">
+                <img src="assets/logos/audatex.jpg" alt="Audatex Accredited" title="Audatex Computerized Quoting System">
+                <img src="assets/logos/vdq.jpg" alt="VDQ Vehicle Damage Quantifiers" title="Vehicle Damage Quantifiers">
+            </div>
+        </div>
+
+        <div class="wave-divider"><svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path class="wave-fill-white shape-fill" d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path></svg></div>
+    </section>
+
+    <!-- =====================================================================
+         DIRECT BRANCH DISPATCH & CLAIM INSTRUCTION (#contact)
+         ===================================================================== -->
+    <section id="contact" class="reveal bg-white">
+        <div class="section-header">
+            <span class="section-tag">Direct Regional Dispatch</span>
+            <h2 class="section-title">Instruct a Claim or Contact a Branch</h2>
+        </div>
+
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h3 class="serif">Regional Branch Directory</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Select your target branch or submit an instruction directly. If a claim falls outside a branch's area, our inter-branch agreement ensures it is routed to the closest adjuster automatically.</p>
+
+                <div class="contact-detail-cards">
+                    <div class="contact-detail-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <strong>Boland &amp; West Coast (Worcester HQ) — Andre &amp; Erich Hanzen</strong>
+                            <a href="tel:0233427770">023 342 7770</a> • <a href="mailto:admin@hanzen.co.za">admin@hanzen.co.za</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <strong>Northern Cape &amp; S. Namibia (Upington) — Rina / Gerrit Hough</strong>
+                            <a href="tel:0543313981">054 331 3981</a> • <a href="mailto:rina@hanzen.co.za">rina@hanzen.co.za</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <strong>Cape Peninsula (Cape Town) — Abrie Goosen</strong>
+                            <a href="tel:0219819132">021 981 9132</a> • <a href="mailto:abrieg@telkomsa.net">abrieg@telkomsa.net</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <strong>Free State (Bloemfontein) — Tony Drury</strong>
+                            <a href="tel:0794693614">079 469 3614</a> • <a href="mailto:tonyla@vodamail.co.za">tonyla@vodamail.co.za</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <strong>Garden Route &amp; Eastern Cape (George / Mossel Bay / PE) — Louis v.d. Westhuizen &amp; Neil Randall</strong>
+                            <a href="tel:0446965945">044 696 5945</a> • <a href="mailto:louis@hanzen.co.za">louis@hanzen.co.za</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <form class="contact-form" id="claim-dispatch-form">
+                <div class="inquiry-type-selector">
+                    <button type="button" class="inquiry-pill active" data-mode="claim"><i class="fa-solid fa-file-circle-plus"></i> New Claim Instruction</button>
+                    <button type="button" class="inquiry-pill" data-mode="certificate"><i class="fa-solid fa-certificate"></i> Request PI / BEE Certificate</button>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="insurer-name">Insurer / Underwriter / Broker</label>
+                        <input type="text" id="insurer-name" name="name" placeholder="e.g. Santam / Hollard / Bryte" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="handler-email">Claims Handler Email</label>
+                        <input type="email" id="handler-email" name="email" placeholder="handler@insurer.co.za" required>
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="target-branch-select">Target Regional Branch</label>
+                        <select id="target-branch-select" name="branch">
+                            <option value="admin@hanzen.co.za">Boland &amp; West Coast — Andre Hanzen (admin@hanzen.co.za)</option>
+                            <option value="rina@hanzen.co.za">Northern Cape &amp; S. Namibia — Upington (rina@hanzen.co.za)</option>
+                            <option value="abrieg@telkomsa.net">Cape Peninsula — Abrie Goosen (abrieg@telkomsa.net)</option>
+                            <option value="tonyla@vodamail.co.za">Free State — Tony Drury (tonyla@vodamail.co.za)</option>
+                            <option value="louis@hanzen.co.za">Garden Route &amp; Eastern Cape — Louis v.d. Westhuizen &amp; Neil Randall (louis@hanzen.co.za)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="claim-town-input">Town / Location of Loss</label>
+                        <input type="text" id="claim-town-input" name="town" placeholder="e.g. Worcester, George, Upington">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="claim-subject-input">Assessment Type / Claim Reference</label>
+                    <input type="text" id="claim-subject-input" name="subject" placeholder="e.g. Motor Assessment (&lt;3.5t) / Policy #CLM-9042" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="claim-details-input">Instruction Details &amp; Insured Contact Number</label>
+                    <textarea id="claim-details-input" name="message" placeholder="Provide insured contact details, vehicle/property location, peril type, and any special SLA reporting instructions..."></textarea>
+                </div>
+
+                <div id="form-status" class="form-status"></div>
+
+                <button type="submit" class="btn" style="width: 100%;"><i class="fa-solid fa-paper-plane"></i> Dispatch Instruction to Branch</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         MODERN LUXURY FOOTER
+         ===================================================================== -->
+    <footer class="modern-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <img src="assets/logos/hanzen-logo-alt.jpg" alt="Hanzen Loss Adjusters Logo" class="footer-logo">
+                <p>Hanzen Loss Adjusters<br><span>Established 1999 • Excellence, Consistency &amp; Reliability</span></p>
+            </div>
+            <div class="footer-contact">
+                <p><i class="fa-solid fa-phone"></i> <a href="tel:0233427770" style="color: inherit;">Worcester HQ: 023 342 7770</a> | <a href="tel:0446965945" style="color: inherit;">Garden Route: 044 696 5945</a></p>
+                <p><i class="fa-solid fa-phone"></i> <a href="tel:0219819132" style="color: inherit;">Cape Town: 021 981 9132</a> | <a href="tel:0543313981" style="color: inherit;">Upington: 054 331 3981</a></p>
+                <p><i class="fa-solid fa-envelope"></i> <a href="mailto:admin@hanzen.co.za" style="color: inherit;">admin@hanzen.co.za</a> • <a href="mailto:louis@hanzen.co.za" style="color: inherit;">louis@hanzen.co.za</a></p>
+            </div>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#service-area">Service Area</a>
+                <a href="#services">Services</a>
+                <a href="#about">About HLA</a>
+                <a href="#clients">Clients</a>
+                <a href="#governance">BEE &amp; PI Cover</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Hanzen Loss Adjusters. All rights reserved. Affiliated to IMASA &amp; ILASA.</p>
+            <p>R3,000,000.00 PI Cover Per Branch &bull; Level 4 BEE Enterprise &bull; 100% Owner-Managed</p>
+        </div>
+    </footer>
+
+    <!-- High-Res Map Lightbox Modal -->
+    <div id="lightbox-modal" class="lightbox-modal" role="dialog" aria-label="Enlarged Service Area Map">
+        <div class="lightbox-content">
+            <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close enlarged map"><i class="fa-solid fa-xmark"></i></button>
+            <img src="assets/maps/national-overview-map.jpg" alt="Enlarged Service Area Map" id="lightbox-img">
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
